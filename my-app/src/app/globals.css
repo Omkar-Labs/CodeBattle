@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Core shadcn semantic mappings (obsidian CodeBattle Arena defaults) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* CodeBattle Arena System tokens */
+  --color-surface: #09090d;
+  --color-on-surface: #e5e7eb;
+  --color-on-surface-muted: #adaab0;
+  --color-surface-container: #13131a;
+  --color-on-surface-container: #e5e7eb;
+  --color-surface-container-high: #1b1b1f;
+  --color-on-primary: #09090d;
+  --color-primary-glow: #d84100;
+  --color-crimson: #a20900;
+  --color-on-crimson: #ffedea;
+  --color-volt: #c2fa63;
+  --color-on-volt: #09090d;
+  --color-outline: #47464b;
+  --color-outline-variant: #303035;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-error: #ff5449;
+
+  /* Typography */
+  --font-sans: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-display: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-headline: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-label: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-heading: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-mono: var(--font-source-code-pro), "Source Code Pro", monospace;
+
+  /* Radii (razor-sharp architectural geometry) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+}
+
+:root,
+.dark {
+  --background: #09090d;
+  --foreground: #e5e7eb;
+  --card: #13131a;
+  --card-foreground: #e5e7eb;
+  --popover: #13131a;
+  --popover-foreground: #e5e7eb;
+  --primary: #ff5a1f;
+  --primary-foreground: #09090d;
+  --secondary: #1b1b1f;
+  --secondary-foreground: #e5e7eb;
+  --muted: #13131a;
+  --muted-foreground: #adaab0;
+  --accent: #c2fa63;
+  --accent-foreground: #09090d;
+  --destructive: #ff5449;
+  --border: #303035;
+  --input: #47464b;
+  --ring: #c2fa63;
+  --radius: 0.125rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Acute diagonal parallelogram slice for battle key art */
+.arena-slice {
+  clip-path: polygon(10% 0%, 100% 0%, 92% 100%, 2% 100%);
+}
+@media (max-width: 767px) {
+  .arena-slice {
+    clip-path: polygon(0% 4%, 100% 0%, 100% 96%, 0% 100%);
+  }
+}
+
+/* Subtle obsidian grain overlay */
+.arena-grain {
+  background-image: radial-gradient(rgba(229, 231, 235, 0.04) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Crimson perimeter edge-glow */
+.crimson-edge-glow {
+  background: radial-gradient(
+    circle at 94% 48%,
+    rgba(162, 9, 0, 0.58) 0%,
+    rgba(162, 9, 0, 0.18) 38%,
+    transparent 72%
+  );
+}
+
+/* Left-side readability scrim over battleground */
+.hero-scrim {
+  background: linear-gradient(
+    90deg,
+    #09090d 0%,
+    rgba(9, 9, 13, 0.92) 34%,
+    rgba(9, 9, 13, 0.42) 64%,
+    rgba(9, 9, 13, 0.15) 100%
+  );
+}
+
+@keyframes emberFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.blade-pulse {
+  animation: emberFloat 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blade-pulse {
+    animation: none;
+  }
+}
