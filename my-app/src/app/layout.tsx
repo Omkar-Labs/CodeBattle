@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Source_Code_Pro } from "next/font/google";
+import { Barlow_Condensed, Inter, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { QueryProvider } from "@/components/providers/query-provider";
@@ -7,20 +7,26 @@ import { Navbar } from "@/components/navbar";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   variable: "--font-barlow-condensed",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
 });
 
 const sourceCodePro = Source_Code_Pro({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["400", "500", "600"],
   variable: "--font-source-code-pro",
 });
 
 export const metadata: Metadata = {
-  title: "CodeBattle — Write Code. Draw Steel.",
+  title: "CodeBattle — Write Code. Outbuild Live Rivals.",
   description:
-    "Code is your weapon. Step into the daily duel, outbuild live competitors in real time, and keep your streak burning before the clock hits zero.",
+    "Step into real-time coding duels, outbuild live competitors, and keep your daily streak burning before the clock hits zero.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,10 +36,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn(
         "dark h-full antialiased",
         barlowCondensed.variable,
+        inter.variable,
         sourceCodePro.variable
       )}
     >
-      <body className="min-h-full flex flex-col bg-surface text-on-surface selection:bg-volt selection:text-on-volt overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-surface text-on-surface selection:bg-primary/90 selection:text-white overflow-x-hidden">
         <QueryProvider>
           <Navbar />
           <main className="flex-1 flex flex-col">{children}</main>

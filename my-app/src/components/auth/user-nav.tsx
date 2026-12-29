@@ -23,19 +23,19 @@ export function UserNav() {
 
   if (!session?.user) {
     return (
-      <div className="flex items-center gap-2 md:gap-4">
+      <div className="flex items-center gap-2.5">
         <Button
           variant="outline"
           render={<Link href="/login" />}
           nativeButton={false}
-          className="h-9 rounded-sm border-outline bg-surface-container px-4 font-label text-base font-bold uppercase tracking-[1.2px] text-on-surface transition-colors duration-100 hover:border-primary hover:bg-surface-container hover:text-primary md:px-6"
+          className="h-9 rounded-md border-white/10 bg-white/[0.03] px-4 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-zinc-200 transition-colors duration-150 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
         >
           Log In
         </Button>
         <Button
           render={<Link href="/signup" />}
           nativeButton={false}
-          className="h-9 rounded-sm bg-primary px-4 font-label text-base font-bold uppercase tracking-[1.2px] text-on-primary transition-all duration-100 hover:bg-volt hover:text-on-volt active:scale-95 md:px-6"
+          className="h-9 rounded-md bg-primary px-4 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-white shadow-[0_1px_0_0_rgba(255,255,255,0.2)_inset,0_6px_18px_-6px_rgba(255,90,31,0.65)] transition-all duration-150 hover:bg-[#ff6d38] active:scale-[0.97]"
         >
           Sign Up
         </Button>
