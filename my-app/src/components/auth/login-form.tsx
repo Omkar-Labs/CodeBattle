@@ -24,10 +24,18 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { signIn } from "@/lib/auth-client";
 import { SocialAuthButtons } from "@/components/auth/social-auth-buttons";
 
-export function LoginForm() {
+export function LoginForm({
+  onBackToExtension,
+}: {
+  onBackToExtension?: () => void;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackURL = searchParams.get("callbackUrl") || "/dashboard";
+  const rawCallback = searchParams.get("callbackUrl") || "";
+  const callbackURL =
+    rawCallback.startsWith("/") && !rawCallback.startsWith("//")
+      ? rawCallback
+      : "/dashboard";
 
   const [mode, setMode] = useState<"username" | "email">("username");
   const [username, setUsername] = useState("");
@@ -160,14 +168,25 @@ export function LoginForm() {
         </Tabs>
       </CardContent>
 
-      <CardFooter className="justify-center text-sm text-muted-foreground">
-        Don&apos;t have an account?&nbsp;
-        <Link
-          href="/signup"
-          className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
-        >
-          Sign up
-        </Link>
+      <CardFooter className="flex flex-col gap-2 text-center text-sm text-muted-foreground">
+        <div>
+          Don&apos;t have an account?&nbsp;
+          <Link
+            href="/signup"
+            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            Sign up
+          </Link>
+        </div>
+        {onBackToExtension && (
+          <button
+            type="button"
+            onClick={onBackToExtension}
+            className="text-xs text-zinc-500 underline-offset-4 hover:text-zinc-300 hover:underline"
+          >
+            View Chrome extension instructions again
+          </button>
+        )}
       </CardFooter>
     </Card>
   );

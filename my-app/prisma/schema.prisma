@@ -25,11 +25,24 @@ model User {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
-  sessions    Session[]
-  accounts    Account[]
-  challenges  Challenge[]
-  submissions Submission[]
+  // 45-Day DSA Challenge progression & leaderboard points
+  totalPoints       Int  @default(0)
+  dsaPoints         Int  @default(0)
+  corePoints        Int  @default(0)
+  streakBonusPoints Int  @default(0)
+  currentStreak     Int  @default(0)
+  longestStreak     Int  @default(0)
+  lastActiveDay     Int?
+  isSeededBot       Boolean @default(false)
 
+  sessions        Session[]
+  accounts        Account[]
+  challenges      Challenge[]
+  submissions     Submission[]
+  coreSubmissions CoreSubmission[]
+  dsaSubmissions  DsaSubmission[]
+
+  @@index([totalPoints(sort: Desc)])
   @@map("user")
 }
 
@@ -138,4 +151,104 @@ model Submission {
   @@index([userId])
   @@index([challengeId])
   @@map("submission")
+}
+
+// ---------------------------------------------------------------------------
+// 45-Day DSA Mastery Challenge Models
+// ---------------------------------------------------------------------------
+
+model ChallengeDay {
+  id            String   @id @default(cuid())
+  dayNumber     Int      @unique
+  phase         String
+  title         String
+  theoryContent String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  coreQuestions CoreQuestion[]
+  dsaProblems   DsaProblem[]
+
+  @@index([dayNumber])
+  @@map("challenge_day")
+}
+
+model CoreQuestion {
+  id        String   @id @default(cuid())
+  order     Int
+  prompt    String
+  keywords  String[]
+  maxPoints Int      @default(40)
+
+  dayId String
+  day   ChallengeDay @relation(fields: [dayId], references: [id], onDelete: Cascade)
+
+  submissions CoreSubmission[]
+
+  @@unique([dayId, order])
+  @@map("core_question")
+}
+
+model DsaProblem {
+  id           String     @id @default(cuid())
+  order        Int
+  title        String
+  difficulty   Difficulty
+  leetcodeSlug String
+  leetcodeUrl  String
+  points       Int
+
+  dayId String
+  day   ChallengeDay @relation(fields: [dayId], references: [id], onDelete: Cascade)
+
+  submissions DsaSubmission[]
+
+  @@unique([dayId, order])
+  @@index([leetcodeSlug])
+  @@map("dsa_problem")
+}
+
+model CoreSubmission {
+  id               String   @id @default(cuid())
+  answer           String
+  score            Int      @default(0)
+  llmScore         Float    @default(0)
+  matchedKeywords  String[]
+  missingKeywords  String[]
+  feedback         String   @default("")
+  evaluationSource String   @default("BEDROCK")
+  evaluatedAt      DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  userId     String
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId String
+  question   CoreQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId])
+  @@index([questionId])
+  @@map("core_submission")
+}
+
+model DsaSubmission {
+  id                   String           @id @default(cuid())
+  status               SubmissionStatus @default(PENDING)
+  pointsAwarded        Int              @default(0)
+  leetcodeSubmissionId String?
+  language             String?
+  runtimeMs            Int?
+  source               String           @default("EXTENSION")
+  submittedAt          DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problemId String
+  problem   DsaProblem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, problemId])
+  @@index([userId])
+  @@index([problemId])
+  @@map("dsa_submission")
 }

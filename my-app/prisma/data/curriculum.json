@@ -1,0 +1,3422 @@
+[
+  {
+    "dayNumber": 1,
+    "phase": "Phase 1: Arrays, Hashing & Two Pointers",
+    "title": "Time/Space Complexity & Dynamic Arrays",
+    "theoryContent": "Static arrays occupy contiguous memory blocks enabling O(1) random access via base_address + index * element_size and strong CPU cache locality. Dynamic arrays (vector/ArrayList/list) double capacity upon overflow, copying n elements in O(n) worst-case time while achieving O(1) amortized append via geometric growth. Mid-array insertions or deletions require shifting elements in O(n). Asymptotic notation (Big-O upper bound, Theta tight bound, Omega lower bound) quantifies growth independent of hardware constants; always distinguish auxiliary space from input space.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why is appending to a dynamic array O(1) amortized even though resizing costs O(n)?",
+        "keywords": [
+          "doubling",
+          "geometric growth",
+          "amortized analysis",
+          "capacity",
+          "infrequent copy",
+          "O(n) resize",
+          "total work O(n)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why do arrays outperform linked lists during sequential iteration despite identical O(n) asymptotic complexity?",
+        "keywords": [
+          "contiguous memory",
+          "cache locality",
+          "spatial locality",
+          "prefetching",
+          "cache lines",
+          "pointer chasing",
+          "memory overhead"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "What is the difference between auxiliary space complexity and total space complexity?",
+        "keywords": [
+          "auxiliary space",
+          "extra memory",
+          "input size",
+          "recursion stack",
+          "in-place",
+          "temporary buffers",
+          "total footprint"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Contains Duplicate",
+        "difficulty": "EASY",
+        "leetcodeSlug": "contains-duplicate",
+        "leetcodeUrl": "https://leetcode.com/problems/contains-duplicate/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Product of Array Except Self",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "product-of-array-except-self",
+        "leetcodeUrl": "https://leetcode.com/problems/product-of-array-except-self/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "First Missing Positive",
+        "difficulty": "HARD",
+        "leetcodeSlug": "first-missing-positive",
+        "leetcodeUrl": "https://leetcode.com/problems/first-missing-positive/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 2,
+    "phase": "Phase 1: Arrays, Hashing & Two Pointers",
+    "title": "Hash Tables, Collisions & Frequency Maps",
+    "theoryContent": "Hash tables map arbitrary keys to fixed array indices using a deterministic hash function, delivering O(1) average lookup, insertion, and deletion. Because distinct keys can map to the same bucket (collisions), implementations use separate chaining (linked lists/balanced trees per bucket) or open addressing (linear/quadratic probing, double hashing). When load factor (n/m) exceeds a threshold (typically 0.75), rehashing doubles the bucket array in O(n). Worst-case O(n) occurs under pathological collisions; frequency maps and canonical keys (sorted strings/tuples) turn O(n^2) matching into O(n).",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How do separate chaining and open addressing differ in resolving hash collisions?",
+        "keywords": [
+          "separate chaining",
+          "linked list",
+          "open addressing",
+          "probing",
+          "bucket array",
+          "clustering",
+          "tombstone"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What is load factor and why does exceeding it trigger rehashing?",
+        "keywords": [
+          "load factor",
+          "ratio n/m",
+          "collision probability",
+          "O(1) degradation",
+          "rehashing",
+          "bucket doubling",
+          "amortized cost"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "Why must keys in a hash table be immutable?",
+        "keywords": [
+          "hash code",
+          "bucket index",
+          "mutation",
+          "lost entry",
+          "lookup failure",
+          "consistency",
+          "equality contract"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Valid Anagram",
+        "difficulty": "EASY",
+        "leetcodeSlug": "valid-anagram",
+        "leetcodeUrl": "https://leetcode.com/problems/valid-anagram/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Group Anagrams",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "group-anagrams",
+        "leetcodeUrl": "https://leetcode.com/problems/group-anagrams/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Longest Consecutive Sequence",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "longest-consecutive-sequence",
+        "leetcodeUrl": "https://leetcode.com/problems/longest-consecutive-sequence/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 3,
+    "phase": "Phase 1: Arrays, Hashing & Two Pointers",
+    "title": "Prefix Sums & Difference Arrays",
+    "theoryContent": "A prefix sum array stores cumulative sums P[i] = sum(A[0..i-1]) with P[0] = 0, allowing any static range sum [l, r] to be computed in O(1) via P[r+1] - P[l] after O(n) preprocessing. Combining prefix sums with a hash map counts subarrays matching a target sum k by checking if (current_prefix - k) appeared earlier\u2014crucial when negative numbers break sliding window monotonicity. Its dual, the difference array D, records range increments [l, r] by +val at D[l] and -val at D[r+1] in O(1), reconstructing the final array with one O(n) prefix pass.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why does prefix sum + hash map work with negative numbers when sliding window fails?",
+        "keywords": [
+          "negative numbers",
+          "non-monotonic",
+          "cumulative sum",
+          "complement lookup",
+          "hash map",
+          "target difference",
+          "O(n)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why is initializing the prefix frequency map with {0: 1} essential?",
+        "keywords": [
+          "empty prefix",
+          "index zero",
+          "subarray from start",
+          "base case",
+          "exact match",
+          "offset",
+          "count accuracy"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How does a difference array execute multiple range updates in O(1) each?",
+        "keywords": [
+          "difference array",
+          "boundary markers",
+          "D[l] increment",
+          "D[r+1] decrement",
+          "prefix reconstruction",
+          "offline updates",
+          "O(n + q)"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Running Sum of 1d Array",
+        "difficulty": "EASY",
+        "leetcodeSlug": "running-sum-of-1d-array",
+        "leetcodeUrl": "https://leetcode.com/problems/running-sum-of-1d-array/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Subarray Sum Equals K",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "subarray-sum-equals-k",
+        "leetcodeUrl": "https://leetcode.com/problems/subarray-sum-equals-k/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Continuous Subarray Sum",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "continuous-subarray-sum",
+        "leetcodeUrl": "https://leetcode.com/problems/continuous-subarray-sum/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 4,
+    "phase": "Phase 1: Arrays, Hashing & Two Pointers",
+    "title": "Matrix Traversal & In-Place Grid Transformations",
+    "theoryContent": "2D matrices are stored linearly in memory (row-major in C/Python, column-major in Fortran), making row-wise scans cache-friendly. Coordinate mapping connects 1D index k to (k // cols, k % cols). In-place transformations avoid O(m*n) extra space: rotating a square matrix 90 degrees clockwise decomposes into transpose (swap(M[i][j], M[j][i])) followed by row reversal. For marking rows/columns without extra arrays, repurpose the first row and first column as flag bitvectors while saving their original zero-states in two boolean variables.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How do you rotate an N x N matrix 90 degrees clockwise in-place without extra memory?",
+        "keywords": [
+          "transpose",
+          "diagonal swap",
+          "reverse rows",
+          "in-place",
+          "O(1) space",
+          "O(n^2) time",
+          "index mapping"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why is iterating row-by-row faster than column-by-column in row-major languages?",
+        "keywords": [
+          "row-major order",
+          "contiguous layout",
+          "spatial locality",
+          "cache miss",
+          "stride",
+          "memory bandwidth",
+          "CPU cache"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How can you mark zeroed rows and columns in O(1) auxiliary space without corrupting unread cells?",
+        "keywords": [
+          "first row",
+          "first column",
+          "marker flags",
+          "separate booleans",
+          "reverse pass",
+          "in-place state",
+          "avoid overwrite"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Transpose Matrix",
+        "difficulty": "EASY",
+        "leetcodeSlug": "transpose-matrix",
+        "leetcodeUrl": "https://leetcode.com/problems/transpose-matrix/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Valid Sudoku",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "valid-sudoku",
+        "leetcodeUrl": "https://leetcode.com/problems/valid-sudoku/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Set Matrix Zeroes",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "set-matrix-zeroes",
+        "leetcodeUrl": "https://leetcode.com/problems/set-matrix-zeroes/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 5,
+    "phase": "Phase 1: Arrays, Hashing & Two Pointers",
+    "title": "Opposite-Direction Two Pointers",
+    "theoryContent": "Opposite-direction two pointers place left at 0 and right at n-1, converging inward in O(n) time and O(1) space. On sorted arrays or symmetric structures, comparing the current pair against a target lets you safely eliminate an entire row or column of candidate pairs at every step\u2014reducing O(n^2) brute force to O(n). In optimization problems like Container With Most Water or Trapping Rain Water, always advance the pointer at the limiting (smaller) boundary because moving the taller boundary cannot increase the bottleneck.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why is advancing the pointer at the smaller height always optimal in two-pointer water problems?",
+        "keywords": [
+          "bottleneck",
+          "limiting height",
+          "decreasing width",
+          "greedy elimination",
+          "taller wall",
+          "cannot improve",
+          "O(n) convergence"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What precondition allows opposite-direction two pointers to find a target pair sum in O(n)?",
+        "keywords": [
+          "sorted order",
+          "monotonic sum",
+          "left increment",
+          "right decrement",
+          "search space pruning",
+          "O(1) space",
+          "deterministic move"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How do you avoid duplicate tuples in sorted two-pointer problems without using a hash set?",
+        "keywords": [
+          "sorted array",
+          "adjacent duplicates",
+          "skip loop",
+          "previous element",
+          "pointer advance",
+          "deduplication",
+          "O(1) extra space"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Valid Palindrome",
+        "difficulty": "EASY",
+        "leetcodeSlug": "valid-palindrome",
+        "leetcodeUrl": "https://leetcode.com/problems/valid-palindrome/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Two Sum II - Input Array Is Sorted",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "two-sum-ii-input-array-is-sorted",
+        "leetcodeUrl": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Trapping Rain Water",
+        "difficulty": "HARD",
+        "leetcodeSlug": "trapping-rain-water",
+        "leetcodeUrl": "https://leetcode.com/problems/trapping-rain-water/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 6,
+    "phase": "Phase 1: Arrays, Hashing & Two Pointers",
+    "title": "Same-Direction Two Pointers & 3-Way Partitioning",
+    "theoryContent": "Same-direction pointers use a read (fast) pointer to scan elements and a write (slow) pointer to maintain a valid compacted prefix, enabling O(n) in-place filtering without shifting. The Dutch National Flag algorithm extends this to three regions using low, mid, and high pointers: [0..low-1] holds elements < pivot, [low..mid-1] holds == pivot, [mid..high] is unexplored, and [high+1..n-1] holds > pivot. Crucially, when swapping mid with high, do not increment mid because the swapped-in element has not been inspected yet.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "In the Dutch National Flag algorithm, why must mid NOT increment after swapping with high?",
+        "keywords": [
+          "unexplored region",
+          "swapped element",
+          "uninspected value",
+          "high decrement",
+          "invariant preservation",
+          "re-evaluate mid",
+          "three-way partition"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "How do read/write same-direction pointers maintain relative order during in-place compaction?",
+        "keywords": [
+          "slow pointer",
+          "fast pointer",
+          "stable order",
+          "overwrite valid",
+          "single pass",
+          "O(1) space",
+          "prefix invariant"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How does fixing one element and running two pointers reduce 3Sum from O(n^3) to O(n^2)?",
+        "keywords": [
+          "sort first",
+          "anchor element",
+          "reduced 2Sum",
+          "inner two pointers",
+          "O(n^2) time",
+          "early termination",
+          "duplicate skipping"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Move Zeroes",
+        "difficulty": "EASY",
+        "leetcodeSlug": "move-zeroes",
+        "leetcodeUrl": "https://leetcode.com/problems/move-zeroes/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Sort Colors",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "sort-colors",
+        "leetcodeUrl": "https://leetcode.com/problems/sort-colors/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "3Sum",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "3sum",
+        "leetcodeUrl": "https://leetcode.com/problems/3sum/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 7,
+    "phase": "Phase 2: Sliding Window, Sorting & Binary Search",
+    "title": "Fixed-Size Sliding Window",
+    "theoryContent": "Fixed-size sliding windows maintain an aggregate state (sum, frequency count, hash) across every contiguous subarray of exact length k. Instead of recomputing the window from scratch in O(k) per position (total O(n*k)), add the incoming element at index r and remove the outgoing element at index r-k in O(1), yielding O(n) total time. For anagram or permutation matching, maintain a 26-element frequency array and a single integer counter `matches` tracking how many characters currently satisfy target counts, achieving O(1) validity checks per slide.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How does a fixed sliding window reduce time complexity from O(n*k) to O(n)?",
+        "keywords": [
+          "incremental update",
+          "add incoming",
+          "remove outgoing",
+          "O(1) transition",
+          "avoid recomputation",
+          "contiguous subarray",
+          "single pass"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "How can you check if a fixed-size window is an anagram in O(1) per shift instead of O(26)?",
+        "keywords": [
+          "frequency array",
+          "match counter",
+          "delta update",
+          "exact count",
+          "alphabet size",
+          "incremental check",
+          "constant time"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "When is a fixed-size sliding window NOT applicable to a subarray problem?",
+        "keywords": [
+          "non-contiguous",
+          "variable length",
+          "subsequence",
+          "arbitrary gaps",
+          "global reordering",
+          "fixed k absent",
+          "dynamic size"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Maximum Average Subarray I",
+        "difficulty": "EASY",
+        "leetcodeSlug": "maximum-average-subarray-i",
+        "leetcodeUrl": "https://leetcode.com/problems/maximum-average-subarray-i/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Permutation in String",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "permutation-in-string",
+        "leetcodeUrl": "https://leetcode.com/problems/permutation-in-string/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Find All Anagrams in a String",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "find-all-anagrams-in-a-string",
+        "leetcodeUrl": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 8,
+    "phase": "Phase 2: Sliding Window, Sorting & Binary Search",
+    "title": "Variable-Size Sliding Window (Expand & Shrink)",
+    "theoryContent": "Variable-size sliding windows find the longest or shortest contiguous subarray satisfying a monotonic condition. The right pointer expands to include elements until the window becomes invalid (for longest) or valid (for shortest); the left pointer then shrinks to restore the invariant or tighten the optimum. Because both left and right only move forward from 0 to n-1, each element is visited at most twice, guaranteeing O(n) amortized time despite nested loops. Fails when adding elements can arbitrarily flip validity back and forth (e.g., negative numbers in sum constraints).",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why is a variable sliding window with a nested while loop still O(n) time?",
+        "keywords": [
+          "monotonic pointers",
+          "left never retreats",
+          "at most 2n steps",
+          "amortized O(n)",
+          "each element entered once",
+          "exited once",
+          "linear bound"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "How does the shrinking condition differ between finding the longest valid window vs. the shortest valid window?",
+        "keywords": [
+          "longest shrinks invalid",
+          "shortest shrinks valid",
+          "restore invariant",
+          "minimize length",
+          "update inside while",
+          "update outside while",
+          "optimality"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "Why do negative weights break the variable-size sliding window invariant for sum-based targets?",
+        "keywords": [
+          "non-monotonic sum",
+          "shrinking increases sum",
+          "expanding decreases sum",
+          "unpredictable validity",
+          "premature shrink",
+          "missed optimum",
+          "prefix sum alternative"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Best Time to Buy and Sell Stock",
+        "difficulty": "EASY",
+        "leetcodeSlug": "best-time-to-buy-and-sell-stock",
+        "leetcodeUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Longest Substring Without Repeating Characters",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "longest-substring-without-repeating-characters",
+        "leetcodeUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Minimum Window Substring",
+        "difficulty": "HARD",
+        "leetcodeSlug": "minimum-window-substring",
+        "leetcodeUrl": "https://leetcode.com/problems/minimum-window-substring/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 9,
+    "phase": "Phase 2: Sliding Window, Sorting & Binary Search",
+    "title": "Comparison Sorting, Divide-and-Conquer & Quickselect",
+    "theoryContent": "Any comparison-based sort has an information-theoretic lower bound of Omega(n log n) because n! permutations require a decision tree of height log2(n!). Merge Sort divides arrays in half and merges sorted halves in guaranteed O(n log n) time, O(n) space, and is stable. Quick Sort partitions around a pivot in O(1) auxiliary space (O(log n) stack) with O(n log n) average time but O(n^2) worst case on bad pivots (mitigated by randomized/median-of-three pivots). Quickselect recurses into only one partition, finding the kth order statistic in O(n) average time.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why can no comparison-based sorting algorithm beat Omega(n log n) in the worst case?",
+        "keywords": [
+          "decision tree",
+          "n factorial leaves",
+          "binary comparisons",
+          "tree height",
+          "Stirling approximation",
+          "lower bound",
+          "information theory"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What does sorting stability mean, and why is Merge Sort stable while standard Quick Sort is not?",
+        "keywords": [
+          "equal keys",
+          "relative order",
+          "preserved",
+          "Merge Sort <= check",
+          "long-range swaps",
+          "Quick Sort partition",
+          "multi-key sorting"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "Why does Quickselect run in O(n) average time instead of O(n log n)?",
+        "keywords": [
+          "single branch recursion",
+          "geometric series",
+          "n + n/2 + n/4",
+          "discard half",
+          "randomized pivot",
+          "expected linear",
+          "worst case O(n^2)"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Merge Sorted Array",
+        "difficulty": "EASY",
+        "leetcodeSlug": "merge-sorted-array",
+        "leetcodeUrl": "https://leetcode.com/problems/merge-sorted-array/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Sort an Array",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "sort-an-array",
+        "leetcodeUrl": "https://leetcode.com/problems/sort-an-array/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Kth Largest Element in an Array",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "kth-largest-element-in-an-array",
+        "leetcodeUrl": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 10,
+    "phase": "Phase 2: Sliding Window, Sorting & Binary Search",
+    "title": "Non-Comparison Sorting (Counting, Bucket & Radix Sort)",
+    "theoryContent": "Non-comparison sorts bypass the Omega(n log n) bound by exploiting key structure. Counting Sort tallies frequencies over integer range k in O(n + k) time and space, making it ideal when k = O(n). Bucket Sort distributes elements into n buckets (e.g., indexing by frequency from 0..n in Top K Frequent Elements) for O(n) expected time. Radix Sort sorts integers or fixed-length strings digit-by-digit from least significant digit (LSD) using a stable Counting Sort per pass, achieving O(d * (n + b)) where d is digit count and b is base.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How do Counting, Bucket, and Radix Sort beat the Omega(n log n) sorting lower bound?",
+        "keywords": [
+          "non-comparison",
+          "key structure",
+          "direct indexing",
+          "bounded range",
+          "digit representation",
+          "frequency buckets",
+          "linear time"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why must the inner subroutine of LSD Radix Sort be a stable sort?",
+        "keywords": [
+          "least significant digit",
+          "preserve prior order",
+          "tie-breaking",
+          "stability",
+          "multi-pass correctness",
+          "counting sort",
+          "positional weights"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How does Bucket Sort solve Top K Frequent Elements in O(n) time?",
+        "keywords": [
+          "frequency as index",
+          "bounded by n",
+          "array of buckets",
+          "reverse scan",
+          "avoid heap O(n log k)",
+          "linear pass",
+          "O(n) space"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Height Checker",
+        "difficulty": "EASY",
+        "leetcodeSlug": "height-checker",
+        "leetcodeUrl": "https://leetcode.com/problems/height-checker/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Top K Frequent Elements",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "top-k-frequent-elements",
+        "leetcodeUrl": "https://leetcode.com/problems/top-k-frequent-elements/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Maximum Gap",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "maximum-gap",
+        "leetcodeUrl": "https://leetcode.com/problems/maximum-gap/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 11,
+    "phase": "Phase 2: Sliding Window, Sorting & Binary Search",
+    "title": "Classic Binary Search & Boundary Finding",
+    "theoryContent": "Binary search halves a monotonic search space at each step for O(log n) time and O(1) space. Always compute mid = lo + (hi - lo) // 2 to prevent 32-bit signed integer overflow. To find exact boundaries (first/last occurrence), maintain a clean half-open [lo, hi) or closed [lo, hi] loop invariant: when searching for the leftmost valid index (lower_bound), shrink hi = mid when condition holds and lo = mid + 1 otherwise. In rotated sorted arrays, at least one of [lo..mid] or [mid..hi] is strictly sorted, letting you decide which half holds the target.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why is mid = lo + (hi - lo) // 2 preferred over (lo + hi) // 2?",
+        "keywords": [
+          "integer overflow",
+          "32-bit signed",
+          "large indices",
+          "safe midpoint",
+          "identical value",
+          "arithmetic safety",
+          "boundary bug"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What causes infinite loops in binary search when updating lo = mid or hi = mid?",
+        "keywords": [
+          "integer division",
+          "floor truncation",
+          "two elements left",
+          "mid equals lo",
+          "no progress",
+          "ceiling mid",
+          "invariant mismatch"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How do you determine which half to discard in a rotated sorted array without finding the pivot first?",
+        "keywords": [
+          "one sorted half",
+          "compare nums[lo] nums[mid]",
+          "range check",
+          "target within bounds",
+          "discard other half",
+          "O(log n)",
+          "monotonicity"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Binary Search",
+        "difficulty": "EASY",
+        "leetcodeSlug": "binary-search",
+        "leetcodeUrl": "https://leetcode.com/problems/binary-search/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Find First and Last Position of Element in Sorted Array",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "find-first-and-last-position-of-element-in-sorted-array",
+        "leetcodeUrl": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Search in Rotated Sorted Array",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "search-in-rotated-sorted-array",
+        "leetcodeUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 12,
+    "phase": "Phase 2: Sliding Window, Sorting & Binary Search",
+    "title": "Binary Search on Answer Space (Parametric Search)",
+    "theoryContent": "Binary search does not require an explicit sorted array\u2014it works on any monotonic boolean predicate f(x) that transitions once from False to True (or True to False) over a candidate answer range [low, high]. For \"minimize the maximum\" or \"minimum feasible speed/capacity\" problems, define a greedy O(n) feasibility checker `canFinish(mid)`. Binary search over [low, high] calls `canFinish` O(log(range)) times, yielding O(n log(range)) total time. Setting tight, valid search bounds [low, high] is critical to correctness.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "What mathematical property must the feasibility function f(x) satisfy to apply binary search on answer?",
+        "keywords": [
+          "monotonicity",
+          "boolean predicate",
+          "single transition",
+          "False to True",
+          "threshold",
+          "feasibility check",
+          "search space"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What is the time complexity of binary search on answer space with range R and an O(n) validator?",
+        "keywords": [
+          "O(n log R)",
+          "range size",
+          "validator cost",
+          "logarithmic iterations",
+          "search bounds",
+          "polynomial speedup",
+          "parametric search"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How do you choose the initial low and high bounds for parametric binary search?",
+        "keywords": [
+          "minimum possible answer",
+          "maximum possible answer",
+          "problem constraints",
+          "tight bounds",
+          "edge cases",
+          "avoid missing optimum",
+          "feasibility guarantee"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Sqrt(x)",
+        "difficulty": "EASY",
+        "leetcodeSlug": "sqrtx",
+        "leetcodeUrl": "https://leetcode.com/problems/sqrtx/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Koko Eating Bananas",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "koko-eating-bananas",
+        "leetcodeUrl": "https://leetcode.com/problems/koko-eating-bananas/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Median of Two Sorted Arrays",
+        "difficulty": "HARD",
+        "leetcodeSlug": "median-of-two-sorted-arrays",
+        "leetcodeUrl": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 13,
+    "phase": "Phase 3: Stacks, Queues & Linked Lists",
+    "title": "LIFO Stack Fundamentals & Expression Evaluation",
+    "theoryContent": "A stack enforces Last-In, First-Out (LIFO) ordering with O(1) push, pop, and peek. It naturally models nested scopes (parentheses, HTML tags), undo histories, DFS recursion frames, and expression evaluation. In Reverse Polish Notation (postfix), operands push onto the stack and operators pop the top two operands (respecting order: second_pop op first_pop for subtraction/division). Auxiliary stacks (or storing `(value, current_min)` tuples) allow tracking global aggregates like Min Stack in O(1) per operation.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How does a Min Stack achieve O(1) getMin() alongside push and pop?",
+        "keywords": [
+          "auxiliary stack",
+          "parallel state",
+          "running minimum",
+          "tuple storage",
+          "O(n) space",
+          "O(1) time",
+          "synchronized pop"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why does Reverse Polish Notation (postfix) eliminate the need for parentheses and precedence rules?",
+        "keywords": [
+          "unambiguous order",
+          "operand stack",
+          "immediate evaluation",
+          "operator pops two",
+          "no precedence table",
+          "left-to-right scan",
+          "O(n)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "When evaluating subtraction or division in postfix notation, which popped operand is the left-hand side?",
+        "keywords": [
+          "non-commutative",
+          "second popped",
+          "left operand",
+          "first popped",
+          "right operand",
+          "LIFO order",
+          "stack reversal"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Valid Parentheses",
+        "difficulty": "EASY",
+        "leetcodeSlug": "valid-parentheses",
+        "leetcodeUrl": "https://leetcode.com/problems/valid-parentheses/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Min Stack",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "min-stack",
+        "leetcodeUrl": "https://leetcode.com/problems/min-stack/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Evaluate Reverse Polish Notation",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "evaluate-reverse-polish-notation",
+        "leetcodeUrl": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 14,
+    "phase": "Phase 3: Stacks, Queues & Linked Lists",
+    "title": "Monotonic Stack Pattern",
+    "theoryContent": "A monotonic stack maintains elements in strictly increasing or decreasing order by popping any elements that violate the order before pushing the new element. Whenever an element is popped, the incoming element is its exact Next Greater (for decreasing stack) or Next Smaller (for increasing stack) element, and the new stack top is its Previous Greater/Smaller element. Because each element is pushed once and popped at most once, the entire pass runs in O(n) time\u2014powering span, temperature wait-time, and histogram area calculations.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why does a monotonic stack run in O(n) total time despite having an inner while loop?",
+        "keywords": [
+          "push once",
+          "pop at most once",
+          "amortized O(1)",
+          "2n stack operations",
+          "linear time",
+          "monotonic invariant",
+          "total work"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "To find the Next Greater Element for each index, should the stack be monotonically increasing or decreasing?",
+        "keywords": [
+          "monotonically decreasing",
+          "larger incoming triggers pop",
+          "popped gets answer",
+          "stack top smallest",
+          "index storage",
+          "O(n)",
+          "unresolved elements"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "In Largest Rectangle in Histogram, what do the left and right boundaries of a popped bar represent?",
+        "keywords": [
+          "previous smaller",
+          "next smaller",
+          "maximum width",
+          "stack top",
+          "incoming index",
+          "height bottleneck",
+          "sentinel zero"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Next Greater Element I",
+        "difficulty": "EASY",
+        "leetcodeSlug": "next-greater-element-i",
+        "leetcodeUrl": "https://leetcode.com/problems/next-greater-element-i/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Daily Temperatures",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "daily-temperatures",
+        "leetcodeUrl": "https://leetcode.com/problems/daily-temperatures/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Largest Rectangle in Histogram",
+        "difficulty": "HARD",
+        "leetcodeSlug": "largest-rectangle-in-histogram",
+        "leetcodeUrl": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 15,
+    "phase": "Phase 3: Stacks, Queues & Linked Lists",
+    "title": "Queues, Circular Buffers & Monotonic Deque",
+    "theoryContent": "A queue enforces First-In, First-Out (FIFO) ordering, implemented with O(1) enqueue/dequeue via a linked list or a circular array buffer using `(index + 1) % capacity` to prevent memory waste. A queue can also be built from two stacks (inbox and outbox): pouring inbox into outbox only when outbox is empty achieves O(1) amortized dequeue. A monotonic deque (double-ended queue) supports O(1) pops from both ends\u2014evicting out-of-window indices from the front and dominated smaller values from the back\u2014to compute Sliding Window Maximum in O(n).",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why does implementing a queue with two stacks achieve O(1) amortized time per operation?",
+        "keywords": [
+          "lazy transfer",
+          "inbox stack",
+          "outbox stack",
+          "moved at most once",
+          "O(n) worst single pop",
+          "amortized O(1)",
+          "reversal restores FIFO"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "How does a circular buffer distinguish between a full queue and an empty queue?",
+        "keywords": [
+          "size counter",
+          "modulo arithmetic",
+          "front rear pointers",
+          "one empty slot",
+          "wrap-around",
+          "fixed capacity",
+          "O(1) operations"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "In Sliding Window Maximum, what two eviction rules keep the monotonic deque valid and O(n)?",
+        "keywords": [
+          "front out-of-bounds",
+          "index expiry",
+          "back smaller elements",
+          "dominated values",
+          "decreasing order",
+          "front holds maximum",
+          "O(n)"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Implement Queue Using Stacks",
+        "difficulty": "EASY",
+        "leetcodeSlug": "implement-queue-using-stacks",
+        "leetcodeUrl": "https://leetcode.com/problems/implement-queue-using-stacks/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Design Circular Queue",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "design-circular-queue",
+        "leetcodeUrl": "https://leetcode.com/problems/design-circular-queue/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Sliding Window Maximum",
+        "difficulty": "HARD",
+        "leetcodeSlug": "sliding-window-maximum",
+        "leetcodeUrl": "https://leetcode.com/problems/sliding-window-maximum/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 16,
+    "phase": "Phase 3: Stacks, Queues & Linked Lists",
+    "title": "Singly Linked Lists & In-Place Pointer Rewiring",
+    "theoryContent": "A singly linked list stores nodes in non-contiguous heap memory, each holding data and a `next` pointer. Insertions and deletions at a known node take O(1) without shifting elements, while indexed access requires O(n) traversal. Using a sentinel (dummy) head node eliminates null-head edge cases when deleting or inserting at index 0. In-place reversal maintains three pointers (`prev`, `curr`, `next_temp`) to flip links in O(n) time and O(1) space; recursive reversal uses O(n) call stack space.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why is a dummy (sentinel) head node used in linked list mutations?",
+        "keywords": [
+          "edge cases",
+          "head deletion",
+          "empty list",
+          "uniform logic",
+          "dummy node",
+          "avoid null checks",
+          "return dummy.next"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why does iterative linked list reversal require storing `next_temp` before updating `curr.next`?",
+        "keywords": [
+          "pointer overwrite",
+          "lost reference",
+          "break chain",
+          "three pointers",
+          "prev curr next",
+          "O(1) space",
+          "preserve rest"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How does the two-pointer gap technique remove the Nth node from the end in a single pass?",
+        "keywords": [
+          "fixed gap",
+          "N steps ahead",
+          "fast slow pointers",
+          "single pass",
+          "stop at predecessor",
+          "O(n) time",
+          "O(1) space"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Reverse Linked List",
+        "difficulty": "EASY",
+        "leetcodeSlug": "reverse-linked-list",
+        "leetcodeUrl": "https://leetcode.com/problems/reverse-linked-list/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Remove Nth Node From End of List",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "remove-nth-node-from-end-of-list",
+        "leetcodeUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Reverse Nodes in k-Group",
+        "difficulty": "HARD",
+        "leetcodeSlug": "reverse-nodes-in-k-group",
+        "leetcodeUrl": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 17,
+    "phase": "Phase 3: Stacks, Queues & Linked Lists",
+    "title": "Fast & Slow Pointers (Floyd's Cycle Detection)",
+    "theoryContent": "Floyd's Tortoise and Hare algorithm advances `slow` by 1 step and `fast` by 2 steps. If a cycle exists, `fast` closes the gap by 1 node per iteration and must meet `slow` in O(n) time and O(1) space\u2014never jumping over it. To find the exact cycle entry point, reset one pointer to `head` and advance both by 1 step; by modular distance equivalence (distance from head to entry equals meeting point to entry modulo cycle length), they collide at the cycle start. Also finds list midpoints in one pass.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "In Floyd's algorithm, why is `fast` guaranteed to meet `slow` inside a cycle without skipping over it?",
+        "keywords": [
+          "relative speed",
+          "gap closes by one",
+          "integer distance",
+          "modular arithmetic",
+          "no overshoot",
+          "finite cycle",
+          "O(n) bound"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "How do you prove that resetting one pointer to head and moving both at speed 1 finds the cycle entry?",
+        "keywords": [
+          "distance equation",
+          "2(L+x) = L+x+kC",
+          "L equals kC-x",
+          "head to entry",
+          "meeting point",
+          "speed one",
+          "collision at start"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How can an array of n+1 integers in range [1..n] be modeled as a linked list to find a duplicate?",
+        "keywords": [
+          "functional graph",
+          "index as node",
+          "value as next",
+          "pigeonhole principle",
+          "cycle entry",
+          "duplicate has two in-edges",
+          "O(1) space"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Linked List Cycle",
+        "difficulty": "EASY",
+        "leetcodeSlug": "linked-list-cycle",
+        "leetcodeUrl": "https://leetcode.com/problems/linked-list-cycle/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Reorder List",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "reorder-list",
+        "leetcodeUrl": "https://leetcode.com/problems/reorder-list/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Find the Duplicate Number",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "find-the-duplicate-number",
+        "leetcodeUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 18,
+    "phase": "Phase 3: Stacks, Queues & Linked Lists",
+    "title": "Doubly Linked Lists & Hash-Linked Hybrid Caches",
+    "theoryContent": "Doubly linked lists store both `prev` and `next` pointers, enabling O(1) deletion or promotion of any arbitrary node given only its reference\u2014unlike singly linked lists which need the predecessor. Pairing a Hash Map (`key -> node_pointer`) with a Doubly Linked List creates an O(1) LRU (Least Recently Used) Cache: the map provides O(1) key lookup while the list maintains recency order (head = most recent, tail = least recent). Sentinel head and tail nodes simplify all insertions and evictions to constant pointer swaps.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why is a doubly linked list required instead of a singly linked list for an O(1) LRU Cache?",
+        "keywords": [
+          "arbitrary node deletion",
+          "predecessor pointer",
+          "O(1) unlink",
+          "move to front",
+          "singly requires O(n)",
+          "prev pointer",
+          "eviction"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What two data structures combine to form an LRU Cache, and what is each responsible for?",
+        "keywords": [
+          "hash map",
+          "O(1) lookup",
+          "doubly linked list",
+          "recency order",
+          "key to node",
+          "eviction from tail",
+          "promotion to head"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How do sentinel head and tail nodes simplify doubly linked list operations?",
+        "keywords": [
+          "eliminate null checks",
+          "boundary cases",
+          "empty list",
+          "single node",
+          "uniform insert",
+          "uniform remove",
+          "cleaner pointers"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Merge Two Sorted Lists",
+        "difficulty": "EASY",
+        "leetcodeSlug": "merge-two-sorted-lists",
+        "leetcodeUrl": "https://leetcode.com/problems/merge-two-sorted-lists/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Copy List with Random Pointer",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "copy-list-with-random-pointer",
+        "leetcodeUrl": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "LRU Cache",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "lru-cache",
+        "leetcodeUrl": "https://leetcode.com/problems/lru-cache/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 19,
+    "phase": "Phase 4: Trees, BSTs, Heaps & Tries",
+    "title": "Binary Tree Fundamentals & DFS Traversals",
+    "theoryContent": "A binary tree is a hierarchical acyclic graph where each node has at most two children (left, right). Depth-First Search explores branches deeply before backtracking in three orders: Preorder (Root-Left-Right, used for copying/serialization), Inorder (Left-Root-Right, sorted order on BSTs), and Postorder (Left-Right-Root, used for bottom-up aggregation and deletion). DFS runs in O(n) time and O(h) space (O(log n) for balanced trees, O(n) worst-case for skewed trees). Preorder + Inorder uniquely reconstructs a binary tree with distinct values.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "When should you choose Postorder traversal over Preorder traversal on a binary tree?",
+        "keywords": [
+          "bottom-up",
+          "children before parent",
+          "subtree aggregation",
+          "tree deletion",
+          "height calculation",
+          "dependency order",
+          "postorder"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why do Preorder and Inorder traversals uniquely determine a binary tree, while Preorder and Postorder do not?",
+        "keywords": [
+          "root identification",
+          "inorder splits subtrees",
+          "left right boundary",
+          "ambiguous single child",
+          "distinct values",
+          "recursive partition",
+          "unique structure"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "What is the worst-case space complexity of recursive DFS on a binary tree, and when does it occur?",
+        "keywords": [
+          "O(h)",
+          "call stack",
+          "skewed tree",
+          "O(n) worst case",
+          "degenerate chain",
+          "O(log n) balanced",
+          "recursion depth"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Invert Binary Tree",
+        "difficulty": "EASY",
+        "leetcodeSlug": "invert-binary-tree",
+        "leetcodeUrl": "https://leetcode.com/problems/invert-binary-tree/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Binary Tree Right Side View",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "binary-tree-right-side-view",
+        "leetcodeUrl": "https://leetcode.com/problems/binary-tree-right-side-view/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+        "leetcodeUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 20,
+    "phase": "Phase 4: Trees, BSTs, Heaps & Tries",
+    "title": "Tree Breadth-First Search (Level-Order Traversal)",
+    "theoryContent": "Breadth-First Search (BFS) visits a tree level by level from root to leaves using a FIFO queue. Snapshotting `level_size = len(queue)` at the start of each iteration cleanly separates nodes belonging to the current depth from children enqueued for the next depth. BFS runs in O(n) time and O(w) space, where w is the maximum width of the tree (up to n/2 at the bottom level of a complete binary tree). Ideal for minimum depth, right/left side views, zigzag traversal, and level averages.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why is snapshotting `level_size` at the start of the BFS loop essential for level-order problems?",
+        "keywords": [
+          "level boundary",
+          "fixed iteration count",
+          "isolate current depth",
+          "children enqueued",
+          "avoid mixing levels",
+          "FIFO queue",
+          "clean grouping"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What is the worst-case space complexity of BFS on a balanced binary tree, and why?",
+        "keywords": [
+          "O(n)",
+          "maximum width",
+          "last level",
+          "n/2 leaf nodes",
+          "queue capacity",
+          "wider than height",
+          "contrast with DFS O(log n)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "When is BFS preferred over DFS for finding the minimum depth of a binary tree?",
+        "keywords": [
+          "shortest path",
+          "first leaf encountered",
+          "early termination",
+          "avoids deep branches",
+          "level-by-level",
+          "unweighted depth",
+          "optimal stop"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Average of Levels in Binary Tree",
+        "difficulty": "EASY",
+        "leetcodeSlug": "average-of-levels-in-binary-tree",
+        "leetcodeUrl": "https://leetcode.com/problems/average-of-levels-in-binary-tree/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Binary Tree Level Order Traversal",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "binary-tree-level-order-traversal",
+        "leetcodeUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Binary Tree Zigzag Level Order Traversal",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "binary-tree-zigzag-level-order-traversal",
+        "leetcodeUrl": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 21,
+    "phase": "Phase 4: Trees, BSTs, Heaps & Tries",
+    "title": "Tree Properties, Diameter & Path-Sum Recursion",
+    "theoryContent": "Complex tree problems like Diameter or Maximum Path Sum require separating two values during postorder recursion: (1) the single-branch value returned to the parent (which can only extend down one child to stay a valid path), and (2) the split-path candidate (left + node + right) evaluated locally to update a global maximum. Computing height inside a separate recursion causes O(n^2) redundant work on skewed trees; bundling height and answer in a single bottom-up DFS guarantees O(n) time. Negative branch contributions are clamped with `max(0, child_gain)`.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "In Binary Tree Maximum Path Sum, why can a recursive call only return one child branch to its parent?",
+        "keywords": [
+          "valid path",
+          "no branching",
+          "single chain",
+          "split path local",
+          "global maximum",
+          "parent extension",
+          "postorder return"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why does computing tree height inside each node's diameter call degrade complexity to O(n^2)?",
+        "keywords": [
+          "redundant traversal",
+          "repeated height calls",
+          "skewed tree",
+          "top-down recomputation",
+          "O(n^2) worst case",
+          "bottom-up single pass",
+          "O(n) optimization"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "Why do we clamp child path gains with `max(0, gain)` in Maximum Path Sum?",
+        "keywords": [
+          "negative values",
+          "exclude harmful subtree",
+          "empty branch",
+          "maximize sum",
+          "non-negative contribution",
+          "optional inclusion",
+          "optimal substructure"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Diameter of Binary Tree",
+        "difficulty": "EASY",
+        "leetcodeSlug": "diameter-of-binary-tree",
+        "leetcodeUrl": "https://leetcode.com/problems/diameter-of-binary-tree/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Count Good Nodes in Binary Tree",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "count-good-nodes-in-binary-tree",
+        "leetcodeUrl": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Binary Tree Maximum Path Sum",
+        "difficulty": "HARD",
+        "leetcodeSlug": "binary-tree-maximum-path-sum",
+        "leetcodeUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 22,
+    "phase": "Phase 4: Trees, BSTs, Heaps & Tries",
+    "title": "Binary Search Trees (BST) & Inorder Monotonicity",
+    "theoryContent": "A Binary Search Tree enforces a global ordering invariant: every node in a node's left subtree is strictly less than the node, and every node in its right subtree is strictly greater. Checking only immediate children is a classic bug\u2014validation requires propagating `(min_bound, max_bound)` ranges down the recursion or verifying strictly increasing Inorder traversal. Balanced BSTs (AVL, Red-Black) guarantee O(log n) search, insert, delete, and predecessor/successor queries, whereas unbalanced insertion of sorted data degrades a BST into an O(n) linked list.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why is checking `node.left.val < node.val < node.right.val` insufficient to validate a BST?",
+        "keywords": [
+          "local check only",
+          "global invariant",
+          "deeper descendants",
+          "ancestor bounds",
+          "min max range",
+          "subtree violation",
+          "counterexample"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What happens to BST performance if sorted keys are inserted sequentially, and how do self-balancing trees prevent it?",
+        "keywords": [
+          "skewed tree",
+          "O(n) height",
+          "degrades to linked list",
+          "rotations",
+          "AVL balance factor",
+          "Red-Black invariants",
+          "O(log n) guarantee"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How does iterative Inorder traversal find the Kth smallest element in a BST in O(h + k) time?",
+        "keywords": [
+          "sorted order",
+          "left spine push",
+          "explicit stack",
+          "early termination",
+          "pop k times",
+          "O(h + k)",
+          "avoid full traversal"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Search in a Binary Search Tree",
+        "difficulty": "EASY",
+        "leetcodeSlug": "search-in-a-binary-search-tree",
+        "leetcodeUrl": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Validate Binary Search Tree",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "validate-binary-search-tree",
+        "leetcodeUrl": "https://leetcode.com/problems/validate-binary-search-tree/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Kth Smallest Element in a BST",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "kth-smallest-element-in-a-bst",
+        "leetcodeUrl": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 23,
+    "phase": "Phase 4: Trees, BSTs, Heaps & Tries",
+    "title": "Lowest Common Ancestor, Balance & Tree Serialization",
+    "theoryContent": "The Lowest Common Ancestor (LCA) of nodes p and q is the deepest node having both as descendants. In a general binary tree, postorder DFS returns non-null when p or q is found; the first node receiving non-null from both left and right subtrees is the LCA in O(n) time (and in a BST, split-point comparison takes O(h)). Serialization converts a tree into a flat string (e.g., Preorder or BFS with explicit `#` null markers) so Deserialization can reconstruct the exact topology unambiguously in O(n) time without needing two traversals.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why must tree serialization include explicit null markers when using a single traversal like Preorder?",
+        "keywords": [
+          "preserve structure",
+          "leaf boundaries",
+          "missing children",
+          "unambiguous reconstruction",
+          "single traversal",
+          "O(n) deserialize",
+          "topology loss"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "How does LCA in a general binary tree differ in logic and complexity from LCA in a BST?",
+        "keywords": [
+          "BST uses value comparison",
+          "split point",
+          "O(h) time",
+          "general tree searches both sides",
+          "postorder DFS",
+          "O(n) time",
+          "no ordering"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "What is the formal definition of a height-balanced binary tree, and how do you check it in O(n)?",
+        "keywords": [
+          "height difference <= 1",
+          "every node",
+          "left right subtrees",
+          "bottom-up DFS",
+          "sentinel -1",
+          "early short-circuit",
+          "O(n) time"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Balanced Binary Tree",
+        "difficulty": "EASY",
+        "leetcodeSlug": "balanced-binary-tree",
+        "leetcodeUrl": "https://leetcode.com/problems/balanced-binary-tree/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Lowest Common Ancestor of a Binary Tree",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "lowest-common-ancestor-of-a-binary-tree",
+        "leetcodeUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Serialize and Deserialize Binary Tree",
+        "difficulty": "HARD",
+        "leetcodeSlug": "serialize-and-deserialize-binary-tree",
+        "leetcodeUrl": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 24,
+    "phase": "Phase 4: Trees, BSTs, Heaps & Tries",
+    "title": "Binary Heaps, Priority Queues & Top-K Pattern",
+    "theoryContent": "A binary heap is a complete binary tree stored compactly in an array (parent at `(i-1)//2`, children at `2i+1` and `2i+2`), satisfying the heap-order property (min-heap: parent <= children; max-heap: parent >= children). Push (sift-up) and pop (sift-down) take O(log n), peek takes O(1), and bottom-up Floyd's heapify builds a heap in O(n) time\u2014not O(n log n)\u2014because most nodes sit near the leaves with small sift distances. For Top-K largest elements, maintain a min-heap of fixed size k for O(n log k) time and O(k) space.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why does bottom-up heapify run in O(n) time instead of O(n log n)?",
+        "keywords": [
+          "Floyd heapify",
+          "sift-down",
+          "half are leaves",
+          "height distribution",
+          "geometric sum",
+          "fewer nodes at top",
+          "linear bound O(n)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why do we use a min-heap of size k (rather than a max-heap) to find the K largest elements?",
+        "keywords": [
+          "root is kth largest",
+          "evict smallest",
+          "bounded size k",
+          "O(n log k) time",
+          "O(k) space",
+          "streaming friendly",
+          "threshold comparison"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "Why is a binary heap stored in an array rather than pointer-based tree nodes?",
+        "keywords": [
+          "complete binary tree",
+          "index arithmetic",
+          "2i+1 2i+2",
+          "no pointers",
+          "cache locality",
+          "compact memory",
+          "O(1) parent access"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Last Stone Weight",
+        "difficulty": "EASY",
+        "leetcodeSlug": "last-stone-weight",
+        "leetcodeUrl": "https://leetcode.com/problems/last-stone-weight/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "K Closest Points to Origin",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "k-closest-points-to-origin",
+        "leetcodeUrl": "https://leetcode.com/problems/k-closest-points-to-origin/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Task Scheduler",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "task-scheduler",
+        "leetcodeUrl": "https://leetcode.com/problems/task-scheduler/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 25,
+    "phase": "Phase 4: Trees, BSTs, Heaps & Tries",
+    "title": "Two-Heap Pattern & K-Way Merge",
+    "theoryContent": "The Two-Heap pattern maintains a dynamic median in O(log n) per insert and O(1) per query by partitioning the stream into a max-heap for the smaller half and a min-heap for the larger half, keeping their sizes balanced within 1. K-Way Merge combines k sorted lists or arrays by pushing the head of each list into a min-heap of size k; each pop yields the global minimum and pushes that list's next element, achieving O(N log k) time and O(k) heap space instead of O(N*k) naive scanning.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How do the two heaps maintain the running median of a data stream in O(log n) insert and O(1) query?",
+        "keywords": [
+          "max-heap lower half",
+          "min-heap upper half",
+          "size invariant <= 1",
+          "rebalance transfer",
+          "peek roots",
+          "O(1) median",
+          "O(log n) insert"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why is K-Way Merge with a min-heap O(N log k) instead of O(N log N)?",
+        "keywords": [
+          "heap size k",
+          "one element per list",
+          "N total elements",
+          "pop push O(log k)",
+          "sorted input property",
+          "O(k) space",
+          "avoids full sort"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "What happens if you forget to enforce the ordering invariant (max_heap.top <= min_heap.top) during two-heap insertion?",
+        "keywords": [
+          "cross-partition inversion",
+          "wrong median",
+          "unsorted halves",
+          "transfer root",
+          "order violation",
+          "rebalance step",
+          "heap invariant"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Kth Largest Element in a Stream",
+        "difficulty": "EASY",
+        "leetcodeSlug": "kth-largest-element-in-a-stream",
+        "leetcodeUrl": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Find Median from Data Stream",
+        "difficulty": "HARD",
+        "leetcodeSlug": "find-median-from-data-stream",
+        "leetcodeUrl": "https://leetcode.com/problems/find-median-from-data-stream/",
+        "points": 100,
+        "order": 2
+      },
+      {
+        "title": "Merge k Sorted Lists",
+        "difficulty": "HARD",
+        "leetcodeSlug": "merge-k-sorted-lists",
+        "leetcodeUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 26,
+    "phase": "Phase 5: Tries, Recursion & Backtracking",
+    "title": "Tries (Prefix Trees) & Wildcard Search",
+    "theoryContent": "A Trie (prefix tree) stores strings by sharing common prefixes along root-to-node edges, where each node contains a child array (size 26 for lowercase English) or hash map plus an `is_end` boolean flag. Insert, exact search, and prefix lookup (`startsWith`) all run in O(L) time where L is the word length\u2014completely independent of the number of stored words N, and with zero hash collisions. Tries excel at autocomplete, dictionary prefix pruning in grid searches (Word Search II), and wildcard matching via DFS branching on `.`.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "When is a Trie superior to a Hash Set for storing and querying strings?",
+        "keywords": [
+          "prefix queries",
+          "autocomplete",
+          "O(L) time",
+          "no hash collisions",
+          "lexicographical order",
+          "shared prefixes",
+          "early pruning"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What is the memory trade-off between using a 26-element array vs. a hash map inside each Trie node?",
+        "keywords": [
+          "fixed 26 pointers",
+          "sparse memory waste",
+          "fast O(1) indexing",
+          "hash map saves space",
+          "large alphabet",
+          "Unicode support",
+          "cache trade-off"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How does combining a Trie with DFS dramatically speed up Word Search II?",
+        "keywords": [
+          "prefix pruning",
+          "simultaneous multi-word search",
+          "stop dead branches",
+          "single board pass",
+          "prune matched nodes",
+          "avoid repeated DFS",
+          "O(1) child check"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Longest Common Prefix",
+        "difficulty": "EASY",
+        "leetcodeSlug": "longest-common-prefix",
+        "leetcodeUrl": "https://leetcode.com/problems/longest-common-prefix/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Implement Trie (Prefix Tree)",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "implement-trie-prefix-tree",
+        "leetcodeUrl": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Word Search II",
+        "difficulty": "HARD",
+        "leetcodeSlug": "word-search-ii",
+        "leetcodeUrl": "https://leetcode.com/problems/word-search-ii/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 27,
+    "phase": "Phase 5: Tries, Recursion & Backtracking",
+    "title": "Backtracking: Subsets & Combinations",
+    "theoryContent": "Backtracking systematically explores a decision tree by making a choice, recursing deeper, and undoing the choice (restoring state) upon return. For Subsets, each element has a binary include/exclude decision yielding 2^n subsets; for Combinations, advancing the start index `i + 1` (or `i` if reuse is allowed) prevents order-based duplicates like `[1,2]` and `[2,1]`. When input contains duplicate values, sort the array first and skip `nums[i] == nums[i-1]` only at the same recursion depth (`i > start`) to eliminate duplicate branches cleanly.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why does duplicate pruning in Subsets II check `i > start` instead of `i > 0`?",
+        "keywords": [
+          "same recursion level",
+          "horizontal duplicate",
+          "allow vertical reuse",
+          "sorted array",
+          "branch deduplication",
+          "distinct subtrees",
+          "start index"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What is the difference in the recursive start index between allowing unlimited element reuse vs. single use?",
+        "keywords": [
+          "pass i for reuse",
+          "pass i+1 for single",
+          "Combination Sum",
+          "prevent permutations",
+          "monotonic index",
+          "avoid backward picks",
+          "base case"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "Why is the time complexity of generating all subsets O(n * 2^n) rather than just O(2^n)?",
+        "keywords": [
+          "2^n subsets",
+          "copying path",
+          "O(n) per leaf",
+          "output construction",
+          "recursion tree",
+          "average length n/2",
+          "total work"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Sum of All Subset XOR Totals",
+        "difficulty": "EASY",
+        "leetcodeSlug": "sum-of-all-subset-xor-totals",
+        "leetcodeUrl": "https://leetcode.com/problems/sum-of-all-subset-xor-totals/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Subsets II",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "subsets-ii",
+        "leetcodeUrl": "https://leetcode.com/problems/subsets-ii/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Combination Sum",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "combination-sum",
+        "leetcodeUrl": "https://leetcode.com/problems/combination-sum/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 28,
+    "phase": "Phase 5: Tries, Recursion & Backtracking",
+    "title": "Backtracking: Permutations & String Partitioning",
+    "theoryContent": "Unlike combinations where order is ignored, Permutations treat every ordering as distinct, generating n! outcomes by tracking used elements (via a `used` boolean array or in-place swapping) and restarting loops from index 0. String Partitioning (like Palindrome Partitioning) branches at every valid prefix cut `s[start..end]`, recursing on the remaining suffix `end + 1`. Precomputing palindrome validity via 2D DP or caching avoids repeated O(n) checks during backtracking, cutting overhead significantly on worst-case inputs like `\"aaaa...\"`.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How does the loop structure of Permutations differ from Combinations in backtracking?",
+        "keywords": [
+          "starts at zero",
+          "order matters",
+          "used array",
+          "in-place swap",
+          "n factorial",
+          "no start index cutoff",
+          "distinct orderings"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why must you copy the current path list when appending to the results array in backtracking?",
+        "keywords": [
+          "mutable reference",
+          "shared list",
+          "undo pops elements",
+          "empty results bug",
+          "shallow copy",
+          "snapshot state",
+          "O(n) copy"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How can you optimize palindrome checks inside Palindrome Partitioning backtracking?",
+        "keywords": [
+          "2D DP table",
+          "precompute substrings",
+          "O(1) lookup",
+          "avoid repeated scan",
+          "memoization",
+          "overlapping suffixes",
+          "exponential worst case"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Binary Watch",
+        "difficulty": "EASY",
+        "leetcodeSlug": "binary-watch",
+        "leetcodeUrl": "https://leetcode.com/problems/binary-watch/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Permutations",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "permutations",
+        "leetcodeUrl": "https://leetcode.com/problems/permutations/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Palindrome Partitioning",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "palindrome-partitioning",
+        "leetcodeUrl": "https://leetcode.com/problems/palindrome-partitioning/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 29,
+    "phase": "Phase 5: Tries, Recursion & Backtracking",
+    "title": "Constraint Satisfaction & Grid Backtracking",
+    "theoryContent": "Constraint Satisfaction Problems (CSPs) like N-Queens or Sudoku place choices sequentially while pruning any invalid state immediately before recursing\u2014turning intractable brute force into feasible search. In N-Queens, placing one queen per row reduces checks to columns, main diagonals (`row - col` is constant), and anti-diagonals (`row + col` is constant) tracked in O(1) via hash sets or bitmasks. In grid backtracking (Word Search), mark cells visited before recursing to 4 neighbors and unmark on backtrack so other paths can reuse the cell.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "In N-Queens, why do `row - col` and `row + col` uniquely identify all diagonals in O(1)?",
+        "keywords": [
+          "constant difference",
+          "main diagonal",
+          "constant sum",
+          "anti-diagonal",
+          "O(1) hash set",
+          "bitmask tracking",
+          "conflict check"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why must a grid cell be unmarked (restored) after returning from recursive DFS in Word Search?",
+        "keywords": [
+          "backtracking state",
+          "visited for current path",
+          "other paths reuse cell",
+          "undo mutation",
+          "temporary lock",
+          "prevent false negatives",
+          "restore character"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "What is the difference between pruning during backtracking vs. filtering at the leaves?",
+        "keywords": [
+          "early termination",
+          "constraint check",
+          "cut invalid subtrees",
+          "exponential speedup",
+          "feasibility invariant",
+          "leaf validation",
+          "search space reduction"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Flood Fill",
+        "difficulty": "EASY",
+        "leetcodeSlug": "flood-fill",
+        "leetcodeUrl": "https://leetcode.com/problems/flood-fill/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Word Search",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "word-search",
+        "leetcodeUrl": "https://leetcode.com/problems/word-search/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "N-Queens",
+        "difficulty": "HARD",
+        "leetcodeSlug": "n-queens",
+        "leetcodeUrl": "https://leetcode.com/problems/n-queens/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 30,
+    "phase": "Phase 6: Graphs & Shortest Paths",
+    "title": "Graph Representations & Connected Components (DFS/BFS)",
+    "theoryContent": "Graphs model pairwise relationships G = (V, E) as directed/undirected and weighted/unweighted. Adjacency Lists use O(V + E) space and iterate neighbors in O(deg(v)), making them optimal for sparse graphs; Adjacency Matrices use O(V^2) space with O(1) edge lookup for dense graphs. Grids act as implicit graphs where each cell has 4 (or 8) neighbors. Finding connected components or cloning a graph runs in O(V + E) time using a `visited` set (or `old -> clone` map) to handle cycles without infinite recursion.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "When should you choose an Adjacency List over an Adjacency Matrix to represent a graph?",
+        "keywords": [
+          "sparse graph",
+          "O(V + E) space",
+          "fast neighbor iteration",
+          "dense matrix O(V^2)",
+          "edge lookup O(1)",
+          "memory efficiency",
+          "traversal speed"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why does graph traversal require a `visited` set whereas tree traversal does not?",
+        "keywords": [
+          "cycles present",
+          "multiple paths",
+          "infinite loop",
+          "trees are acyclic",
+          "unique path",
+          "mark on visit",
+          "O(V + E) bound"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "When cloning an undirected graph with cycles, why must you store the clone in the hash map BEFORE recursing on neighbors?",
+        "keywords": [
+          "break infinite recursion",
+          "cycle back-edge",
+          "already allocated node",
+          "old-to-new map",
+          "return existing clone",
+          "DFS/BFS order",
+          "reference integrity"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Find if Path Exists in Graph",
+        "difficulty": "EASY",
+        "leetcodeSlug": "find-if-path-exists-in-graph",
+        "leetcodeUrl": "https://leetcode.com/problems/find-if-path-exists-in-graph/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Number of Islands",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "number-of-islands",
+        "leetcodeUrl": "https://leetcode.com/problems/number-of-islands/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Clone Graph",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "clone-graph",
+        "leetcodeUrl": "https://leetcode.com/problems/clone-graph/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 31,
+    "phase": "Phase 6: Graphs & Shortest Paths",
+    "title": "Multi-Source BFS & Unweighted Shortest Paths",
+    "theoryContent": "Standard BFS finds the shortest path in unweighted graphs in O(V + E) because nodes are explored in non-decreasing order of edge distance. Multi-Source BFS generalizes this by enqueuing ALL starting sources simultaneously at distance 0 before beginning the loop\u2014conceptually equivalent to connecting a virtual super-source to every source. This computes the minimum distance from every node to its nearest source in a single O(V + E) pass (e.g., Rotting Oranges, 01 Matrix), avoiding O(S * (V + E)) repeated BFS runs. Always mark nodes visited upon enqueuing, not dequeuing.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why must nodes be marked as visited when enqueued rather than when dequeued in BFS?",
+        "keywords": [
+          "duplicate enqueues",
+          "queue explosion",
+          "redundant visits",
+          "exponential blowup",
+          "mark on push",
+          "O(V + E) bound",
+          "memory safety"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "How does Multi-Source BFS compute nearest-source distances for all cells in a single O(V + E) pass?",
+        "keywords": [
+          "enqueue all sources",
+          "distance zero",
+          "virtual super-source",
+          "simultaneous wave",
+          "FIFO monotonicity",
+          "first visit optimal",
+          "avoid repeated BFS"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "Why does BFS guarantee the shortest path in unweighted graphs but fail on graphs with varying positive weights?",
+        "keywords": [
+          "uniform edge cost",
+          "layer equals distance",
+          "FIFO order",
+          "heavier edges",
+          "fewer hops longer weight",
+          "Dijkstra required",
+          "priority queue"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Island Perimeter",
+        "difficulty": "EASY",
+        "leetcodeSlug": "island-perimeter",
+        "leetcodeUrl": "https://leetcode.com/problems/island-perimeter/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Rotting Oranges",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "rotting-oranges",
+        "leetcodeUrl": "https://leetcode.com/problems/rotting-oranges/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Word Ladder",
+        "difficulty": "HARD",
+        "leetcodeSlug": "word-ladder",
+        "leetcodeUrl": "https://leetcode.com/problems/word-ladder/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 32,
+    "phase": "Phase 6: Graphs & Shortest Paths",
+    "title": "Directed Acyclic Graphs (DAGs) & Topological Sort",
+    "theoryContent": "A topological ordering of a Directed Acyclic Graph (DAG) arranges vertices linearly so every directed edge u -> v places u before v\u2014essential for course prerequisites, build systems, and task scheduling. A valid topological sort exists if and only if the graph has no directed cycles. Kahn's Algorithm (BFS) computes in-degrees, enqueues 0-in-degree nodes, and decrements neighbors' in-degrees; if processed count < V, a cycle exists. DFS-based topological sort uses 3-color states (unvisited, visiting/in-stack, visited) to detect back-edge cycles and appends postorder reversed. Both run in O(V + E).",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How does Kahn's Algorithm detect whether a directed graph contains a cycle?",
+        "keywords": [
+          "in-degree zero",
+          "queue empties early",
+          "processed count < V",
+          "cycle nodes",
+          "non-zero in-degree",
+          "DAG check",
+          "O(V + E)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "In DFS cycle detection for directed graphs, why are three states required instead of a simple boolean visited set?",
+        "keywords": [
+          "visiting current path",
+          "visited finished",
+          "back-edge",
+          "cross-edge",
+          "false positive",
+          "recursion stack",
+          "three colors"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "Why does postorder DFS produce a topological sort only after reversing the output list?",
+        "keywords": [
+          "dependencies finish first",
+          "sink nodes first",
+          "reverse postorder",
+          "prerequisite before dependent",
+          "DFS stack",
+          "finishing times",
+          "DAG ordering"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Find the Town Judge",
+        "difficulty": "EASY",
+        "leetcodeSlug": "find-the-town-judge",
+        "leetcodeUrl": "https://leetcode.com/problems/find-the-town-judge/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Course Schedule",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "course-schedule",
+        "leetcodeUrl": "https://leetcode.com/problems/course-schedule/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Course Schedule II",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "course-schedule-ii",
+        "leetcodeUrl": "https://leetcode.com/problems/course-schedule-ii/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 33,
+    "phase": "Phase 6: Graphs & Shortest Paths",
+    "title": "Disjoint Set Union (Union-Find)",
+    "theoryContent": "Disjoint Set Union (DSU) maintains a partition of elements into disjoint sets supporting two operations: `find(x)` (returns set representative) and `union(x, y)` (merges two sets). Combining Path Compression (flattening parent pointers directly to the root during `find`) with Union by Rank or Size (attaching the shorter/smaller tree under the taller/larger root) yields O(alpha(n)) amortized time per operation\u2014where alpha(n) is the inverse Ackermann function (<= 4 for all practical n). Ideal for dynamic connectivity, counting components, and undirected cycle detection (when `find(u) == find(v)` before adding edge (u, v)).",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "What two optimizations give Union-Find its near-O(1) amortized O(alpha(n)) complexity?",
+        "keywords": [
+          "path compression",
+          "flatten parent pointers",
+          "union by rank",
+          "union by size",
+          "balanced tree height",
+          "inverse Ackermann",
+          "amortized constant"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "How does Union-Find detect a cycle in an undirected graph as edges are added?",
+        "keywords": [
+          "same root",
+          "find(u) == find(v)",
+          "already connected",
+          "redundant edge",
+          "dynamic connectivity",
+          "cycle formation",
+          "O(E alpha(V))"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "Why can standard Union-Find detect cycles in undirected graphs but NOT directed graphs?",
+        "keywords": [
+          "symmetric equivalence",
+          "ignores edge direction",
+          "diamond DAG",
+          "false cycle",
+          "undirected connectivity",
+          "requires DFS/Kahn",
+          "directed paths"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Find Center of Star Graph",
+        "difficulty": "EASY",
+        "leetcodeSlug": "find-center-of-star-graph",
+        "leetcodeUrl": "https://leetcode.com/problems/find-center-of-star-graph/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Number of Provinces",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "number-of-provinces",
+        "leetcodeUrl": "https://leetcode.com/problems/number-of-provinces/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Redundant Connection",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "redundant-connection",
+        "leetcodeUrl": "https://leetcode.com/problems/redundant-connection/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 34,
+    "phase": "Phase 6: Graphs & Shortest Paths",
+    "title": "Weighted Shortest Paths (Dijkstra & Bellman-Ford)",
+    "theoryContent": "Dijkstra's algorithm finds single-source shortest paths on graphs with non-negative edge weights in O((V + E) log V) using a min-heap (priority queue) to greedily finalize the closest unvisited vertex and relax outgoing edges. Negative edges break Dijkstra's greedy assumption because a later negative edge could shorten an already finalized distance. Bellman-Ford handles negative edge weights (and K-stop constraints) by relaxing all E edges V - 1 times in O(V * E); a V-th relaxation that still improves any distance proves a negative-weight cycle exists.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why does Dijkstra's algorithm fail when a graph contains negative edge weights?",
+        "keywords": [
+          "greedy finality",
+          "finalized vertex",
+          "later negative edge",
+          "shorter path missed",
+          "non-negative assumption",
+          "priority queue",
+          "relaxation invalid"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why does Bellman-Ford relax all edges exactly V - 1 times, and how does it detect negative cycles?",
+        "keywords": [
+          "simple path",
+          "at most V-1 edges",
+          "longest acyclic path",
+          "V-th iteration",
+          "distance still decreases",
+          "negative cycle",
+          "O(V * E)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "In Cheapest Flights Within K Stops using Bellman-Ford, why must you copy the distance array each iteration?",
+        "keywords": [
+          "level isolation",
+          "prevent cascading updates",
+          "exact stop limit",
+          "K+1 iterations",
+          "temporary array",
+          "simultaneous relaxation",
+          "avoid extra hops"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Destination City",
+        "difficulty": "EASY",
+        "leetcodeSlug": "destination-city",
+        "leetcodeUrl": "https://leetcode.com/problems/destination-city/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Network Delay Time",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "network-delay-time",
+        "leetcodeUrl": "https://leetcode.com/problems/network-delay-time/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Cheapest Flights Within K Stops",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "cheapest-flights-within-k-stops",
+        "leetcodeUrl": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 35,
+    "phase": "Phase 6: Graphs & Shortest Paths",
+    "title": "Minimum Spanning Trees (Kruskal/Prim) & Eulerian Paths",
+    "theoryContent": "A Minimum Spanning Tree (MST) connects all V vertices of a weighted undirected graph with exactly V - 1 edges and minimum total weight, justified by the Cut Property (the lightest edge crossing any partition belongs to some MST). Kruskal's algorithm sorts all edges and adds the lightest edge that does not form a cycle using Union-Find in O(E log E). Prim's algorithm grows a single tree from a start node using a min-heap in O(E log V). An Eulerian Path traverses every edge exactly once and is constructed in O(E) via Hierholzer's postorder DFS algorithm.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How do Kruskal's and Prim's algorithms differ in strategy and when is each preferred?",
+        "keywords": [
+          "Kruskal sorts edges",
+          "Union-Find",
+          "sparse graphs",
+          "Prim grows tree",
+          "min-heap",
+          "dense graphs",
+          "V-1 edges"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What is the Cut Property, and why does it guarantee greedy MST algorithms are optimal?",
+        "keywords": [
+          "vertex partition",
+          "lightest crossing edge",
+          "safe edge",
+          "exchange argument",
+          "minimum weight",
+          "cycle avoidance",
+          "greedy optimality"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How does Hierholzer's algorithm construct an Eulerian path without getting stuck in dead-end loops?",
+        "keywords": [
+          "postorder DFS",
+          "remove used edges",
+          "backtrack from dead end",
+          "splice cycles",
+          "reverse result",
+          "O(E) time",
+          "visit every edge once"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Path Crossing",
+        "difficulty": "EASY",
+        "leetcodeSlug": "path-crossing",
+        "leetcodeUrl": "https://leetcode.com/problems/path-crossing/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Min Cost to Connect All Points",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "min-cost-to-connect-all-points",
+        "leetcodeUrl": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Reconstruct Itinerary",
+        "difficulty": "HARD",
+        "leetcodeSlug": "reconstruct-itinerary",
+        "leetcodeUrl": "https://leetcode.com/problems/reconstruct-itinerary/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 36,
+    "phase": "Phase 7: Dynamic Programming",
+    "title": "1D Dynamic Programming: Memoization vs. Tabulation",
+    "theoryContent": "Dynamic Programming solves optimization and counting problems exhibiting two properties: Optimal Substructure (optimal solution builds from optimal subproblem solutions) and Overlapping Subproblems (same states recur exponentially under naive recursion). Top-Down Memoization adds a cache to recursion, computing only reachable states; Bottom-Up Tabulation fills a DP table iteratively in topological order, avoiding recursion stack overhead. When state `dp[i]` depends only on a constant number of prior states (e.g., `dp[i-1]` and `dp[i-2]`), replace the O(n) array with O(1) rolling variables.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "What two structural properties must a problem have to benefit from Dynamic Programming?",
+        "keywords": [
+          "optimal substructure",
+          "overlapping subproblems",
+          "repeated states",
+          "subproblem composition",
+          "exponential brute force",
+          "polynomial speedup",
+          "recurrence relation"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What are the key trade-offs between Top-Down Memoization and Bottom-Up Tabulation?",
+        "keywords": [
+          "recursion stack",
+          "reachable states only",
+          "iterative loop",
+          "no stack overflow",
+          "space optimization",
+          "cache overhead",
+          "topological order"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "When can a 1D DP table's space complexity be reduced from O(n) to O(1)?",
+        "keywords": [
+          "constant lookback",
+          "fixed prior states",
+          "rolling variables",
+          "prev1 prev2",
+          "discard old states",
+          "bottom-up tabulation",
+          "O(1) auxiliary space"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Climbing Stairs",
+        "difficulty": "EASY",
+        "leetcodeSlug": "climbing-stairs",
+        "leetcodeUrl": "https://leetcode.com/problems/climbing-stairs/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "House Robber",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "house-robber",
+        "leetcodeUrl": "https://leetcode.com/problems/house-robber/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Decode Ways",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "decode-ways",
+        "leetcodeUrl": "https://leetcode.com/problems/decode-ways/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 37,
+    "phase": "Phase 7: Dynamic Programming",
+    "title": "0/1 Knapsack & Unbounded Knapsack DP",
+    "theoryContent": "Knapsack DP selects items under a capacity constraint W to optimize value or count ways. In 0/1 Knapsack (each item used at most once), space-optimized 1D DP MUST iterate capacity `w` backwards from W down to `weight[i]` so `dp[w - weight[i]]` reflects the previous item row without reusing the current item. In Unbounded Knapsack (unlimited reuse, e.g., Coin Change), iterate `w` forwards from `weight[i]` up to W so the current item can be picked multiple times. Loop order (items outer vs. capacity outer) distinguishes combinations from permutations in counting problems.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why must 1D space-optimized 0/1 Knapsack iterate capacity backwards from W to weight[i]?",
+        "keywords": [
+          "avoid item reuse",
+          "previous row values",
+          "overwrite protection",
+          "at most once",
+          "backward loop",
+          "0/1 constraint",
+          "state dependency"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "How does iterating capacity forwards instead of backwards change the DP transition?",
+        "keywords": [
+          "unbounded knapsack",
+          "unlimited reuse",
+          "current row updated",
+          "multiple picks",
+          "forward loop",
+          "Coin Change",
+          "same item again"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "In Coin Change counting problems, how does swapping the outer and inner loops change what is counted?",
+        "keywords": [
+          "coins outer combinations",
+          "amount outer permutations",
+          "order matters",
+          "order ignored",
+          "duplicate orderings",
+          "distinct ways",
+          "loop nesting"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Min Cost Climbing Stairs",
+        "difficulty": "EASY",
+        "leetcodeSlug": "min-cost-climbing-stairs",
+        "leetcodeUrl": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Partition Equal Subset Sum",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "partition-equal-subset-sum",
+        "leetcodeUrl": "https://leetcode.com/problems/partition-equal-subset-sum/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Coin Change",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "coin-change",
+        "leetcodeUrl": "https://leetcode.com/problems/coin-change/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 38,
+    "phase": "Phase 7: Dynamic Programming",
+    "title": "Subsequence DP & Longest Increasing Subsequence (LIS)",
+    "theoryContent": "Subsequence DP tracks optimal non-contiguous sequences ending at index `i`. For Longest Increasing Subsequence (LIS), standard DP sets `dp[i] = 1 + max(dp[j])` for all `j < i` with `nums[j] < nums[i]`, running in O(n^2) time. Patience Sorting optimizes LIS length to O(n log n): maintain a `tails` array where `tails[k]` stores the smallest possible ending value of an increasing subsequence of length `k + 1`. Because `tails` stays strictly sorted, binary search (`lower_bound`) locates the replacement position for each element in O(log n).",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How does the O(n log n) LIS algorithm maintain the `tails` array using binary search?",
+        "keywords": [
+          "smallest ending value",
+          "length k+1",
+          "strictly sorted array",
+          "lower_bound replacement",
+          "binary search",
+          "greedy extension",
+          "O(n log n)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Does the `tails` array in O(n log n) LIS always contain a valid actual increasing subsequence?",
+        "keywords": [
+          "no",
+          "length is valid",
+          "overwritten elements",
+          "out-of-order indices",
+          "predecessor pointers needed",
+          "reconstruction separate",
+          "optimal tail invariant"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How does Word Break formulate string segmentation as a 1D DP problem?",
+        "keywords": [
+          "prefix validity",
+          "dp[i] boolean",
+          "split point j",
+          "dp[j] true",
+          "substring in dictionary",
+          "O(n^2) or O(n*L)",
+          "hash set lookup"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Is Subsequence",
+        "difficulty": "EASY",
+        "leetcodeSlug": "is-subsequence",
+        "leetcodeUrl": "https://leetcode.com/problems/is-subsequence/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Longest Increasing Subsequence",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "longest-increasing-subsequence",
+        "leetcodeUrl": "https://leetcode.com/problems/longest-increasing-subsequence/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Word Break",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "word-break",
+        "leetcodeUrl": "https://leetcode.com/problems/word-break/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 39,
+    "phase": "Phase 7: Dynamic Programming",
+    "title": "2D Grid & Two-Sequence String DP",
+    "theoryContent": "Two-Sequence String DP defines `dp[i][j]` over prefixes `s1[0..i-1]` and `s2[0..j-1]`, capturing alignment problems like Longest Common Subsequence (LCS) and Edit Distance (Levenshtein distance). When `s1[i-1] == s2[j-1]`, characters match diagonally from `dp[i-1][j-1]`; otherwise, transition from `dp[i-1][j]` (delete), `dp[i][j-1]` (insert), or `dp[i-1][j-1]` (replace). Time complexity is O(m * n), and because each row depends only on the previous row and current row, space reduces from O(m * n) to O(min(m, n)) using two rolling rows (or one row plus a saved diagonal variable).",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "In Edit Distance, what three operations correspond to `dp[i-1][j]`, `dp[i][j-1]`, and `dp[i-1][j-1]`?",
+        "keywords": [
+          "delete character",
+          "insert character",
+          "replace character",
+          "+1 operation cost",
+          "minimum of three",
+          "prefix alignment",
+          "Levenshtein distance"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why are row 0 and column 0 initialized to 0..m and 0..n in Edit Distance, but all 0s in LCS?",
+        "keywords": [
+          "empty string base case",
+          "edit needs insertions/deletions",
+          "LCS with empty is zero",
+          "boundary initialization",
+          "length cost",
+          "zero common chars",
+          "table border"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How can 2D String DP space be optimized to O(min(m, n))?",
+        "keywords": [
+          "rolling row",
+          "previous row only",
+          "swap shorter string",
+          "save diagonal temp",
+          "discard older rows",
+          "O(min(m, n)) space",
+          "same O(m*n) time"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Pascal's Triangle",
+        "difficulty": "EASY",
+        "leetcodeSlug": "pascal-s-triangle",
+        "leetcodeUrl": "https://leetcode.com/problems/pascal-s-triangle/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Longest Common Subsequence",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "longest-common-subsequence",
+        "leetcodeUrl": "https://leetcode.com/problems/longest-common-subsequence/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Edit Distance",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "edit-distance",
+        "leetcodeUrl": "https://leetcode.com/problems/edit-distance/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 40,
+    "phase": "Phase 7: Dynamic Programming",
+    "title": "State-Machine DP & Interval DP",
+    "theoryContent": "State-Machine DP models problems with discrete modes and transition constraints (e.g., Stock Trading with Cooldown: `hold`, `sold`, `rest` states) by tracking the best profit in each state at day `i` in O(n) time and O(1) space. Interval DP solves problems over contiguous subarrays `[l, r]` by iterating over increasing interval length `len = 1..n` and trying every split point `k` inside `[l, r]` in O(n^3) time. In Burst Balloons, choosing which balloon `k` bursts LAST decouples the left `[l, k-1]` and right `[k+1, r]` subproblems so their boundaries remain fixed.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "In Burst Balloons, why do we define `k` as the LAST balloon to burst in `[l, r]` rather than the FIRST?",
+        "keywords": [
+          "independent subproblems",
+          "fixed boundaries",
+          "first burst creates adjacency",
+          "left right coupled",
+          "last burst neighbors l-1 r+1",
+          "decoupling",
+          "O(n^3)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why must bottom-up Interval DP iterate over interval length in the outer loop instead of `l` from 0 to n?",
+        "keywords": [
+          "shorter subintervals first",
+          "topological dependency",
+          "dp[l][k] dp[k][r]",
+          "length increasing",
+          "bottom-up readiness",
+          "avoid uncomputed states",
+          "range DP"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How does State-Machine DP handle stock trading with a 1-day cooldown in O(1) space?",
+        "keywords": [
+          "hold state",
+          "sold state",
+          "rest state",
+          "explicit transitions",
+          "cooldown enforces rest",
+          "previous day values",
+          "O(n) time O(1) space"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Divisor Game",
+        "difficulty": "EASY",
+        "leetcodeSlug": "divisor-game",
+        "leetcodeUrl": "https://leetcode.com/problems/divisor-game/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Best Time to Buy and Sell Stock with Cooldown",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "best-time-to-buy-and-sell-stock-with-cooldown",
+        "leetcodeUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Burst Balloons",
+        "difficulty": "HARD",
+        "leetcodeSlug": "burst-balloons",
+        "leetcodeUrl": "https://leetcode.com/problems/burst-balloons/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 41,
+    "phase": "Phase 8: Greedy, Intervals, Bits, Math & Range Queries",
+    "title": "Greedy Algorithms & Exchange Argument",
+    "theoryContent": "A Greedy algorithm makes the locally optimal choice at every step without reconsidering past decisions, achieving O(n) or O(n log n) time. Unlike DP, greedy only works when a problem satisfies both Optimal Substructure and the Greedy Choice Property\u2014proved rigorously via an Exchange Argument (showing any optimal solution can swap its first differing choice for the greedy choice without worsening the outcome). Classic patterns include furthest-reach tracking (Jump Game), Kadane's algorithm (resetting negative running sums), and circular deficit-reset (Gas Station).",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "What is an Exchange Argument and how is it used to prove a greedy algorithm is correct?",
+        "keywords": [
+          "assume optimal solution",
+          "swap first difference",
+          "greedy choice",
+          "no worse outcome",
+          "proof by contradiction",
+          "optimality guarantee",
+          "inductive step"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Why does Greedy fail on general Coin Change (e.g., coins [1, 3, 4], target 6) where DP succeeds?",
+        "keywords": [
+          "non-canonical coins",
+          "local optimum traps",
+          "4+1+1 vs 3+3",
+          "no greedy choice property",
+          "future consequences",
+          "requires exploring subproblems",
+          "counterexample"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "In Gas Station, why can you safely skip all intermediate stations between `start` and `i` when tank drops below 0?",
+        "keywords": [
+          "non-negative prefix",
+          "starting later gives less gas",
+          "guaranteed deficit",
+          "reset start to i+1",
+          "total gas >= cost",
+          "O(n) single pass",
+          "invariant"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Assign Cookies",
+        "difficulty": "EASY",
+        "leetcodeSlug": "assign-cookies",
+        "leetcodeUrl": "https://leetcode.com/problems/assign-cookies/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Jump Game",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "jump-game",
+        "leetcodeUrl": "https://leetcode.com/problems/jump-game/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Gas Station",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "gas-station",
+        "leetcodeUrl": "https://leetcode.com/problems/gas-station/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 42,
+    "phase": "Phase 8: Greedy, Intervals, Bits, Math & Range Queries",
+    "title": "Interval Scheduling & Sweep-Line Patterns",
+    "theoryContent": "Interval problems operate on `[start, end]` pairs and almost always begin with an O(n log n) sort. Sorting by start time enables single-pass merging of overlapping intervals (`next.start <= curr.end`). For Activity Selection / Non-overlapping Intervals (maximizing kept intervals), sorting by END time is strictly optimal because finishing earliest leaves maximum remaining capacity. Sweep-Line converts intervals into `(start, +1)` and `(end, -1)` events\u2014or uses a min-heap of active end times\u2014to compute peak overlap (Meeting Rooms II) in O(n log n).",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why must Non-overlapping Intervals (Activity Selection) sort by END time rather than start time or duration?",
+        "keywords": [
+          "earliest finish",
+          "maximizes remaining room",
+          "greedy choice",
+          "start time fails long interval",
+          "duration fails overlaps",
+          "exchange argument",
+          "optimal count"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What condition determines whether two intervals `[s1, e1]` and `[s2, e2]` (with `s1 <= s2`) overlap?",
+        "keywords": [
+          "s2 <= e1",
+          "sorted by start",
+          "merged end max(e1 e2)",
+          "boundary touch",
+          "containment case",
+          "single pass",
+          "O(n log n)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How does the Sweep-Line algorithm compute the maximum number of simultaneous overlapping intervals?",
+        "keywords": [
+          "split into events",
+          "start +1",
+          "end -1",
+          "sort timestamps",
+          "tie-break end before start",
+          "running prefix count",
+          "O(n log n)"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Summary Ranges",
+        "difficulty": "EASY",
+        "leetcodeSlug": "summary-ranges",
+        "leetcodeUrl": "https://leetcode.com/problems/summary-ranges/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Merge Intervals",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "merge-intervals",
+        "leetcodeUrl": "https://leetcode.com/problems/merge-intervals/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Non-overlapping Intervals",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "non-overlapping-intervals",
+        "leetcodeUrl": "https://leetcode.com/problems/non-overlapping-intervals/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 43,
+    "phase": "Phase 8: Greedy, Intervals, Bits, Math & Range Queries",
+    "title": "Bit Manipulation & Bitmasking",
+    "theoryContent": "Bitwise operations (`&`, `|`, `^`, `~`, `<<`, `>>`) execute in single CPU clock cycles. XOR (`^`) is commutative, associative, self-canceling (`a ^ a = 0`), and identity-preserving (`a ^ 0 = a`), isolating a unique element in O(n) time and O(1) space. Brian Kernighan's trick `n & (n - 1)` clears the lowest set bit in O(1), counting set bits in O(k) where k is popcount and checking powers of two via `n > 0 and (n & (n - 1)) == 0`. Binary addition without `+` separates sum bits (`a ^ b`) from carry bits (`(a & b) << 1`) until carry becomes 0.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why does `n & (n - 1)` clear the lowest set bit of a positive integer `n`?",
+        "keywords": [
+          "borrow propagation",
+          "flips lowest 1 to 0",
+          "trailing zeros become 1s",
+          "higher bits unchanged",
+          "bitwise AND cancels",
+          "power of two test",
+          "Kernighan trick"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "Which two algebraic properties of XOR let you find a single non-duplicate number in O(1) space?",
+        "keywords": [
+          "self-inverse a^a=0",
+          "identity a^0=a",
+          "commutative",
+          "associative",
+          "pairs cancel out",
+          "order independent",
+          "O(n) time"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "How can you add two integers using only bitwise operators without `+` or `-`?",
+        "keywords": [
+          "XOR sum without carry",
+          "AND shifted left carry",
+          "iterate until carry zero",
+          "two's complement",
+          "mask 32-bit",
+          "half adder logic",
+          "O(1) steps"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Single Number",
+        "difficulty": "EASY",
+        "leetcodeSlug": "single-number",
+        "leetcodeUrl": "https://leetcode.com/problems/single-number/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Sum of Two Integers",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "sum-of-two-integers",
+        "leetcodeUrl": "https://leetcode.com/problems/sum-of-two-integers/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Reverse Integer",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "reverse-integer",
+        "leetcodeUrl": "https://leetcode.com/problems/reverse-integer/",
+        "points": 60,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 44,
+    "phase": "Phase 8: Greedy, Intervals, Bits, Math & Range Queries",
+    "title": "Number Theory, Modular Arithmetic & String Matching (KMP / Rolling Hash)",
+    "theoryContent": "Fast Binary Exponentiation computes `x^n` in O(log n) by squaring the base and multiplying into the result whenever the current exponent bit is 1, using modular arithmetic `(a * b) % m = ((a % m) * (b % m)) % m` to prevent overflow. For O(n + m) substring matching without O(n * m) backtracking, Knuth-Morris-Pratt (KMP) precomputes the Longest Proper Prefix-Suffix (LPS) failure table to resume matching without re-scanning text characters, while Rabin-Karp uses a polynomial Rolling Hash with O(1) window updates and exact verification on hash hits to guard against collisions.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "How does Binary Exponentiation reduce computing `x^n` from O(n) to O(log n)?",
+        "keywords": [
+          "repeated squaring",
+          "binary representation",
+          "halve exponent",
+          "odd bit multiply",
+          "divide and conquer",
+          "handle negative n",
+          "O(log n)"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "What does the KMP LPS (Longest Proper Prefix-Suffix) array store, and how does it avoid O(n * m) backtracking?",
+        "keywords": [
+          "proper prefix equals suffix",
+          "fallback index",
+          "text pointer never retreats",
+          "skip redundant comparisons",
+          "linear O(n + m)",
+          "pattern self-overlap",
+          "failure function"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "Why must Rabin-Karp verify character-by-character when rolling hashes match?",
+        "keywords": [
+          "hash collision",
+          "spurious hit",
+          "modulo wrap-around",
+          "Monte Carlo vs Las Vegas",
+          "distinct strings same hash",
+          "rolling update O(1)",
+          "worst case O(n*m)"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Happy Number",
+        "difficulty": "EASY",
+        "leetcodeSlug": "happy-number",
+        "leetcodeUrl": "https://leetcode.com/problems/happy-number/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Pow(x, n)",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "powx-n",
+        "leetcodeUrl": "https://leetcode.com/problems/powx-n/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Shortest Palindrome",
+        "difficulty": "HARD",
+        "leetcodeSlug": "shortest-palindrome",
+        "leetcodeUrl": "https://leetcode.com/problems/shortest-palindrome/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  },
+  {
+    "dayNumber": 45,
+    "phase": "Phase 8: Greedy, Intervals, Bits, Math & Range Queries",
+    "title": "Range Query Structures (Segment Tree & Fenwick Tree)",
+    "theoryContent": "When an array requires both dynamic updates AND range queries (sum/min/max), prefix sums fail (O(n) updates) and naive scans fail (O(n) queries). A Segment Tree is a binary tree over array intervals storing merged aggregates in 4n space, supporting O(log n) point updates, O(log n) range queries, and O(log n) range updates via Lazy Propagation. A Fenwick Tree (Binary Indexed Tree / BIT) uses 1-indexed binary lowbit arithmetic (`i += i & -i` for update, `i -= i & -i` for prefix sum) to achieve O(log n) updates and queries for invertible operations (like sum/XOR) in exact n space with tiny constant factors.",
+    "coreQuestions": [
+      {
+        "order": 1,
+        "prompt": "Why do static prefix sums fail when elements undergo frequent point updates, and how do Segment/Fenwick Trees solve it?",
+        "keywords": [
+          "O(n) rebuild cost",
+          "mutable array",
+          "logarithmic O(log n)",
+          "hierarchical partial sums",
+          "balance update and query",
+          "dynamic range queries",
+          "O(n) build"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 2,
+        "prompt": "When can you use a Fenwick Tree (BIT) instead of a Segment Tree, and when is a Segment Tree mandatory?",
+        "keywords": [
+          "invertible operation",
+          "prefix sum XOR",
+          "smaller constant factor",
+          "n space",
+          "non-invertible min/max",
+          "arbitrary range updates",
+          "Segment Tree general"
+        ],
+        "maxPoints": 40
+      },
+      {
+        "order": 3,
+        "prompt": "What is Lazy Propagation in a Segment Tree and why is it needed for range updates?",
+        "keywords": [
+          "deferred updates",
+          "pending tag",
+          "push down on visit",
+          "avoid O(n) leaf updates",
+          "O(log n) range update",
+          "amortized propagation",
+          "subtree validity"
+        ],
+        "maxPoints": 40
+      }
+    ],
+    "dsaProblems": [
+      {
+        "title": "Range Sum Query - Immutable",
+        "difficulty": "EASY",
+        "leetcodeSlug": "range-sum-query-immutable",
+        "leetcodeUrl": "https://leetcode.com/problems/range-sum-query-immutable/",
+        "points": 30,
+        "order": 1
+      },
+      {
+        "title": "Range Sum Query - Mutable",
+        "difficulty": "MEDIUM",
+        "leetcodeSlug": "range-sum-query-mutable",
+        "leetcodeUrl": "https://leetcode.com/problems/range-sum-query-mutable/",
+        "points": 60,
+        "order": 2
+      },
+      {
+        "title": "Count of Smaller Numbers After Self",
+        "difficulty": "HARD",
+        "leetcodeSlug": "count-of-smaller-numbers-after-self",
+        "leetcodeUrl": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+        "points": 100,
+        "order": 3
+      }
+    ]
+  }
+]
