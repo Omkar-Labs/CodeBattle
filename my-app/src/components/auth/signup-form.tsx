@@ -24,7 +24,11 @@ import { Input } from "@/components/ui/input";
 import { signUp } from "@/lib/auth-client";
 import { SocialAuthButtons } from "@/components/auth/social-auth-buttons";
 
-export function SignupForm() {
+export function SignupForm({
+  onBackToExtension,
+}: {
+  onBackToExtension?: () => void;
+}) {
   const router = useRouter();
 
   const [name, setName] = useState("");
@@ -162,14 +166,25 @@ export function SignupForm() {
         </form>
       </CardContent>
 
-      <CardFooter className="justify-center text-sm text-muted-foreground">
-        Already have an account?&nbsp;
-        <Link
-          href="/login"
-          className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
-        >
-          Sign in
-        </Link>
+      <CardFooter className="flex flex-col gap-2 text-center text-sm text-muted-foreground">
+        <div>
+          Already have an account?&nbsp;
+          <Link
+            href="/login"
+            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            Sign in
+          </Link>
+        </div>
+        {onBackToExtension && (
+          <button
+            type="button"
+            onClick={onBackToExtension}
+            className="text-xs text-zinc-500 underline-offset-4 hover:text-zinc-300 hover:underline"
+          >
+            View browser extension setup
+          </button>
+        )}
       </CardFooter>
     </Card>
   );
