@@ -26,14 +26,21 @@ model User {
   updatedAt       DateTime @updatedAt
 
   // 45-Day DSA Challenge progression & leaderboard points
-  totalPoints       Int  @default(0)
-  dsaPoints         Int  @default(0)
-  corePoints        Int  @default(0)
-  streakBonusPoints Int  @default(0)
-  currentStreak     Int  @default(0)
-  longestStreak     Int  @default(0)
-  lastActiveDay     Int?
-  isSeededBot       Boolean @default(false)
+  totalPoints         Int     @default(0)
+  dsaPoints           Int     @default(0)
+  corePoints          Int     @default(0)
+  aiRankBonus         Int     @default(0)
+  aiAvgScore          Float   @default(0)
+  aiAvgRank           Float?
+  aiQuestionsAnswered Int     @default(0)
+  easySolved          Int     @default(0)
+  mediumSolved        Int     @default(0)
+  hardSolved          Int     @default(0)
+  streakBonusPoints   Int     @default(0)
+  currentStreak       Int     @default(0)
+  longestStreak       Int     @default(0)
+  lastActiveDay       Int?
+  isSeededBot         Boolean @default(false)
 
   sessions        Session[]
   accounts        Account[]
@@ -213,6 +220,8 @@ model CoreSubmission {
   answer           String
   score            Int      @default(0)
   llmScore         Float    @default(0)
+  aiRank           Int?
+  aiRankPoints     Int      @default(0)
   matchedKeywords  String[]
   missingKeywords  String[]
   feedback         String   @default("")

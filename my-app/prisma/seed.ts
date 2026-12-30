@@ -3,6 +3,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type Difficulty } from "../src/generated/prisma/client";
+import {
+  computeStreakBonus,
+  computeTotalScore,
+  getDifficultyPoints,
+} from "../src/lib/scoring-constants";
 
 type SeedCoreQuestion = {
   order: number;
@@ -36,11 +41,16 @@ const TEST_LEADERBOARD_USERS = [
     email: "aarav.test@codebattle.dev",
     username: "aarav_opt",
     displayUsername: "aarav_opt",
-    dsaPoints: 190,
-    corePoints: 112,
-    streakBonusPoints: 45,
-    currentStreak: 3,
-    longestStreak: 3,
+    easySolved: 10,
+    mediumSolved: 7,
+    hardSolved: 3,
+    corePoints: 114,
+    aiRankBonus: 28,
+    aiAvgScore: 9.5,
+    aiAvgRank: 1.3,
+    aiQuestionsAnswered: 3,
+    currentStreak: 10,
+    longestStreak: 10,
     lastActiveDay: 1,
   },
   {
@@ -49,11 +59,16 @@ const TEST_LEADERBOARD_USERS = [
     email: "mira.test@codebattle.dev",
     username: "mira_k",
     displayUsername: "mira_k",
-    dsaPoints: 160,
+    easySolved: 9,
+    mediumSolved: 6,
+    hardSolved: 2,
     corePoints: 108,
-    streakBonusPoints: 30,
-    currentStreak: 2,
-    longestStreak: 2,
+    aiRankBonus: 22,
+    aiAvgScore: 9.0,
+    aiAvgRank: 2.0,
+    aiQuestionsAnswered: 3,
+    currentStreak: 8,
+    longestStreak: 8,
     lastActiveDay: 1,
   },
   {
@@ -62,11 +77,16 @@ const TEST_LEADERBOARD_USERS = [
     email: "rohan.test@codebattle.dev",
     username: "rohan_bit",
     displayUsername: "rohan_bit",
-    dsaPoints: 130,
-    corePoints: 96,
-    streakBonusPoints: 30,
-    currentStreak: 2,
-    longestStreak: 2,
+    easySolved: 8,
+    mediumSolved: 5,
+    hardSolved: 2,
+    corePoints: 98,
+    aiRankBonus: 16,
+    aiAvgScore: 8.2,
+    aiAvgRank: 2.7,
+    aiQuestionsAnswered: 3,
+    currentStreak: 6,
+    longestStreak: 6,
     lastActiveDay: 1,
   },
   {
@@ -75,11 +95,16 @@ const TEST_LEADERBOARD_USERS = [
     email: "elena.test@codebattle.dev",
     username: "elena_rs",
     displayUsername: "elena_rs",
-    dsaPoints: 90,
-    corePoints: 104,
-    streakBonusPoints: 15,
-    currentStreak: 1,
-    longestStreak: 1,
+    easySolved: 6,
+    mediumSolved: 4,
+    hardSolved: 1,
+    corePoints: 105,
+    aiRankBonus: 20,
+    aiAvgScore: 8.8,
+    aiAvgRank: 2.3,
+    aiQuestionsAnswered: 3,
+    currentStreak: 4,
+    longestStreak: 4,
     lastActiveDay: 1,
   },
   {
@@ -88,11 +113,16 @@ const TEST_LEADERBOARD_USERS = [
     email: "kabir.test@codebattle.dev",
     username: "kabir_dp",
     displayUsername: "kabir_dp",
-    dsaPoints: 90,
-    corePoints: 82,
-    streakBonusPoints: 15,
-    currentStreak: 1,
-    longestStreak: 1,
+    easySolved: 5,
+    mediumSolved: 3,
+    hardSolved: 1,
+    corePoints: 86,
+    aiRankBonus: 9,
+    aiAvgScore: 7.2,
+    aiAvgRank: 4.0,
+    aiQuestionsAnswered: 3,
+    currentStreak: 0,
+    longestStreak: 5,
     lastActiveDay: 1,
   },
 ];
@@ -171,7 +201,7 @@ async function main() {
             difficulty: p.difficulty,
             leetcodeSlug: p.leetcodeSlug,
             leetcodeUrl: p.leetcodeUrl,
-            points: p.points,
+            points: getDifficultyPoints(p.difficulty),
           },
           create: {
             dayId: savedDay.id,
@@ -180,7 +210,7 @@ async function main() {
             difficulty: p.difficulty,
             leetcodeSlug: p.leetcodeSlug,
             leetcodeUrl: p.leetcodeUrl,
-            points: p.points,
+            points: getDifficultyPoints(p.difficulty),
           },
         });
       }
@@ -188,17 +218,34 @@ async function main() {
 
     console.log("Seeding test leaderboard competitors...");
     for (const u of TEST_LEADERBOARD_USERS) {
-      const totalPoints =
-        u.dsaPoints + u.corePoints + u.streakBonusPoints;
+      const dsaPoints =
+        u.easySolved * getDifficultyPoints("EASY") +
+        u.mediumSolved * getDifficultyPoints("MEDIUM") +
+        u.hardSolved * getDifficultyPoints("HARD");
+      const streakBonusPoints = computeStreakBonus(u.currentStreak);
+      const totalPoints = computeTotalScore({
+        dsaPoints,
+        corePoints: u.corePoints,
+        aiRankBonus: u.aiRankBonus,
+        streakBonusPoints,
+      });
+
       await prisma.user.upsert({
         where: { email: u.email },
         update: {
           name: u.name,
           username: u.username,
           displayUsername: u.displayUsername,
-          dsaPoints: u.dsaPoints,
+          dsaPoints,
           corePoints: u.corePoints,
-          streakBonusPoints: u.streakBonusPoints,
+          aiRankBonus: u.aiRankBonus,
+          aiAvgScore: u.aiAvgScore,
+          aiAvgRank: u.aiAvgRank,
+          aiQuestionsAnswered: u.aiQuestionsAnswered,
+          easySolved: u.easySolved,
+          mediumSolved: u.mediumSolved,
+          hardSolved: u.hardSolved,
+          streakBonusPoints,
           totalPoints,
           currentStreak: u.currentStreak,
           longestStreak: u.longestStreak,
@@ -212,9 +259,16 @@ async function main() {
           emailVerified: true,
           username: u.username,
           displayUsername: u.displayUsername,
-          dsaPoints: u.dsaPoints,
+          dsaPoints,
           corePoints: u.corePoints,
-          streakBonusPoints: u.streakBonusPoints,
+          aiRankBonus: u.aiRankBonus,
+          aiAvgScore: u.aiAvgScore,
+          aiAvgRank: u.aiAvgRank,
+          aiQuestionsAnswered: u.aiQuestionsAnswered,
+          easySolved: u.easySolved,
+          mediumSolved: u.mediumSolved,
+          hardSolved: u.hardSolved,
+          streakBonusPoints,
           totalPoints,
           currentStreak: u.currentStreak,
           longestStreak: u.longestStreak,

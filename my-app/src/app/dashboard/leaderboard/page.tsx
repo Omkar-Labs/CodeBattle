@@ -2,8 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getServerSession } from "@/lib/auth-session";
-import { getChallengeWindow } from "@/lib/challenge-schedule";
-import { getLeaderboardData } from "@/lib/challenge-data";
+import { getLeaderboard } from "@/lib/leaderboard-redis";
 import { LeaderboardView } from "@/components/leaderboard/leaderboard-view";
 
 async function LeaderboardContent() {
@@ -12,25 +11,29 @@ async function LeaderboardContent() {
     redirect("/login?callbackUrl=/dashboard/leaderboard");
   }
 
-  const windowInfo = getChallengeWindow();
-  const data = await getLeaderboardData(session.user.id);
+  const initialData = await getLeaderboard({
+    scope: "global",
+    sort: "total",
+    includeBots: true,
+    page: 1,
+    pageSize: 10,
+    currentUserId: session.user.id,
+  });
 
-  return (
-    <LeaderboardView
-      entries={data.entries}
-      usingTestFallback={data.usingTestFallback}
-      startDateIso={windowInfo.startDateIso}
-      isTestMode={windowInfo.isTestMode}
-    />
-  );
+  return <LeaderboardView initialData={initialData} />;
 }
 
 export default function LeaderboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto w-full max-w-[1200px] space-y-6 px-6 py-10 lg:px-10">
+        <div className="mx-auto w-full max-w-[1280px] space-y-6 px-6 py-10 lg:px-10">
           <Skeleton className="h-24 w-full rounded-xl" />
+          <div className="grid gap-4 md:grid-cols-3">
+            <Skeleton className="h-36 rounded-xl" />
+            <Skeleton className="h-36 rounded-xl" />
+            <Skeleton className="h-36 rounded-xl" />
+          </div>
           <Skeleton className="h-96 w-full rounded-xl" />
         </div>
       }

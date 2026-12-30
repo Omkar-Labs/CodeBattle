@@ -54,7 +54,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "contains-duplicate",
         "leetcodeUrl": "https://leetcode.com/problems/contains-duplicate/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -62,7 +62,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "product-of-array-except-self",
         "leetcodeUrl": "https://leetcode.com/problems/product-of-array-except-self/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -130,7 +130,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "valid-anagram",
         "leetcodeUrl": "https://leetcode.com/problems/valid-anagram/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -138,7 +138,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "group-anagrams",
         "leetcodeUrl": "https://leetcode.com/problems/group-anagrams/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -146,7 +146,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "longest-consecutive-sequence",
         "leetcodeUrl": "https://leetcode.com/problems/longest-consecutive-sequence/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -155,7 +155,7 @@
     "dayNumber": 3,
     "phase": "Phase 1: Arrays, Hashing & Two Pointers",
     "title": "Prefix Sums & Difference Arrays",
-    "theoryContent": "A prefix sum array stores cumulative sums P[i] = sum(A[0..i-1]) with P[0] = 0, allowing any static range sum [l, r] to be computed in O(1) via P[r+1] - P[l] after O(n) preprocessing. Combining prefix sums with a hash map counts subarrays matching a target sum k by checking if (current_prefix - k) appeared earlier\u2014crucial when negative numbers break sliding window monotonicity. Its dual, the difference array D, records range increments [l, r] by +val at D[l] and -val at D[r+1] in O(1), reconstructing the final array with one O(n) prefix pass.",
+    "theoryContent": "A prefix sum array stores cumulative sums P[i] = sum(A[0..i-1]) with P[0] = 0, allowing any static range sum [l, r] to be computed in O(1) via P[r+1] - P[l] after O(n) preprocessing. Combining prefix sums with a hash map counts subarrays matching a target sum k by checking if (current_prefix - k) appeared earlier—crucial when negative numbers break sliding window monotonicity. Its dual, the difference array D, records range increments [l, r] by +val at D[l] and -val at D[r+1] in O(1), reconstructing the final array with one O(n) prefix pass.",
     "coreQuestions": [
       {
         "order": 1,
@@ -206,7 +206,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "running-sum-of-1d-array",
         "leetcodeUrl": "https://leetcode.com/problems/running-sum-of-1d-array/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -214,7 +214,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "subarray-sum-equals-k",
         "leetcodeUrl": "https://leetcode.com/problems/subarray-sum-equals-k/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -222,7 +222,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "continuous-subarray-sum",
         "leetcodeUrl": "https://leetcode.com/problems/continuous-subarray-sum/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -282,7 +282,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "transpose-matrix",
         "leetcodeUrl": "https://leetcode.com/problems/transpose-matrix/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -290,7 +290,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "valid-sudoku",
         "leetcodeUrl": "https://leetcode.com/problems/valid-sudoku/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -298,7 +298,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "set-matrix-zeroes",
         "leetcodeUrl": "https://leetcode.com/problems/set-matrix-zeroes/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -307,7 +307,7 @@
     "dayNumber": 5,
     "phase": "Phase 1: Arrays, Hashing & Two Pointers",
     "title": "Opposite-Direction Two Pointers",
-    "theoryContent": "Opposite-direction two pointers place left at 0 and right at n-1, converging inward in O(n) time and O(1) space. On sorted arrays or symmetric structures, comparing the current pair against a target lets you safely eliminate an entire row or column of candidate pairs at every step\u2014reducing O(n^2) brute force to O(n). In optimization problems like Container With Most Water or Trapping Rain Water, always advance the pointer at the limiting (smaller) boundary because moving the taller boundary cannot increase the bottleneck.",
+    "theoryContent": "Opposite-direction two pointers place left at 0 and right at n-1, converging inward in O(n) time and O(1) space. On sorted arrays or symmetric structures, comparing the current pair against a target lets you safely eliminate an entire row or column of candidate pairs at every step—reducing O(n^2) brute force to O(n). In optimization problems like Container With Most Water or Trapping Rain Water, always advance the pointer at the limiting (smaller) boundary because moving the taller boundary cannot increase the bottleneck.",
     "coreQuestions": [
       {
         "order": 1,
@@ -358,7 +358,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "valid-palindrome",
         "leetcodeUrl": "https://leetcode.com/problems/valid-palindrome/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -366,7 +366,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "two-sum-ii-input-array-is-sorted",
         "leetcodeUrl": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -434,7 +434,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "move-zeroes",
         "leetcodeUrl": "https://leetcode.com/problems/move-zeroes/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -442,7 +442,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "sort-colors",
         "leetcodeUrl": "https://leetcode.com/problems/sort-colors/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -450,7 +450,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "3sum",
         "leetcodeUrl": "https://leetcode.com/problems/3sum/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -510,7 +510,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "maximum-average-subarray-i",
         "leetcodeUrl": "https://leetcode.com/problems/maximum-average-subarray-i/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -518,7 +518,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "permutation-in-string",
         "leetcodeUrl": "https://leetcode.com/problems/permutation-in-string/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -526,7 +526,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "find-all-anagrams-in-a-string",
         "leetcodeUrl": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -586,7 +586,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "best-time-to-buy-and-sell-stock",
         "leetcodeUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -594,7 +594,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "longest-substring-without-repeating-characters",
         "leetcodeUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -662,7 +662,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "merge-sorted-array",
         "leetcodeUrl": "https://leetcode.com/problems/merge-sorted-array/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -670,7 +670,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "sort-an-array",
         "leetcodeUrl": "https://leetcode.com/problems/sort-an-array/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -678,7 +678,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "kth-largest-element-in-an-array",
         "leetcodeUrl": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -738,7 +738,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "height-checker",
         "leetcodeUrl": "https://leetcode.com/problems/height-checker/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -746,7 +746,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "top-k-frequent-elements",
         "leetcodeUrl": "https://leetcode.com/problems/top-k-frequent-elements/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -754,7 +754,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "maximum-gap",
         "leetcodeUrl": "https://leetcode.com/problems/maximum-gap/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -814,7 +814,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "binary-search",
         "leetcodeUrl": "https://leetcode.com/problems/binary-search/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -822,7 +822,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "find-first-and-last-position-of-element-in-sorted-array",
         "leetcodeUrl": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -830,7 +830,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "search-in-rotated-sorted-array",
         "leetcodeUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -839,7 +839,7 @@
     "dayNumber": 12,
     "phase": "Phase 2: Sliding Window, Sorting & Binary Search",
     "title": "Binary Search on Answer Space (Parametric Search)",
-    "theoryContent": "Binary search does not require an explicit sorted array\u2014it works on any monotonic boolean predicate f(x) that transitions once from False to True (or True to False) over a candidate answer range [low, high]. For \"minimize the maximum\" or \"minimum feasible speed/capacity\" problems, define a greedy O(n) feasibility checker `canFinish(mid)`. Binary search over [low, high] calls `canFinish` O(log(range)) times, yielding O(n log(range)) total time. Setting tight, valid search bounds [low, high] is critical to correctness.",
+    "theoryContent": "Binary search does not require an explicit sorted array—it works on any monotonic boolean predicate f(x) that transitions once from False to True (or True to False) over a candidate answer range [low, high]. For \"minimize the maximum\" or \"minimum feasible speed/capacity\" problems, define a greedy O(n) feasibility checker `canFinish(mid)`. Binary search over [low, high] calls `canFinish` O(log(range)) times, yielding O(n log(range)) total time. Setting tight, valid search bounds [low, high] is critical to correctness.",
     "coreQuestions": [
       {
         "order": 1,
@@ -890,7 +890,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "sqrtx",
         "leetcodeUrl": "https://leetcode.com/problems/sqrtx/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -898,7 +898,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "koko-eating-bananas",
         "leetcodeUrl": "https://leetcode.com/problems/koko-eating-bananas/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -966,7 +966,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "valid-parentheses",
         "leetcodeUrl": "https://leetcode.com/problems/valid-parentheses/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -974,7 +974,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "min-stack",
         "leetcodeUrl": "https://leetcode.com/problems/min-stack/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -982,7 +982,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "evaluate-reverse-polish-notation",
         "leetcodeUrl": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -991,7 +991,7 @@
     "dayNumber": 14,
     "phase": "Phase 3: Stacks, Queues & Linked Lists",
     "title": "Monotonic Stack Pattern",
-    "theoryContent": "A monotonic stack maintains elements in strictly increasing or decreasing order by popping any elements that violate the order before pushing the new element. Whenever an element is popped, the incoming element is its exact Next Greater (for decreasing stack) or Next Smaller (for increasing stack) element, and the new stack top is its Previous Greater/Smaller element. Because each element is pushed once and popped at most once, the entire pass runs in O(n) time\u2014powering span, temperature wait-time, and histogram area calculations.",
+    "theoryContent": "A monotonic stack maintains elements in strictly increasing or decreasing order by popping any elements that violate the order before pushing the new element. Whenever an element is popped, the incoming element is its exact Next Greater (for decreasing stack) or Next Smaller (for increasing stack) element, and the new stack top is its Previous Greater/Smaller element. Because each element is pushed once and popped at most once, the entire pass runs in O(n) time—powering span, temperature wait-time, and histogram area calculations.",
     "coreQuestions": [
       {
         "order": 1,
@@ -1042,7 +1042,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "next-greater-element-i",
         "leetcodeUrl": "https://leetcode.com/problems/next-greater-element-i/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1050,7 +1050,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "daily-temperatures",
         "leetcodeUrl": "https://leetcode.com/problems/daily-temperatures/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1067,7 +1067,7 @@
     "dayNumber": 15,
     "phase": "Phase 3: Stacks, Queues & Linked Lists",
     "title": "Queues, Circular Buffers & Monotonic Deque",
-    "theoryContent": "A queue enforces First-In, First-Out (FIFO) ordering, implemented with O(1) enqueue/dequeue via a linked list or a circular array buffer using `(index + 1) % capacity` to prevent memory waste. A queue can also be built from two stacks (inbox and outbox): pouring inbox into outbox only when outbox is empty achieves O(1) amortized dequeue. A monotonic deque (double-ended queue) supports O(1) pops from both ends\u2014evicting out-of-window indices from the front and dominated smaller values from the back\u2014to compute Sliding Window Maximum in O(n).",
+    "theoryContent": "A queue enforces First-In, First-Out (FIFO) ordering, implemented with O(1) enqueue/dequeue via a linked list or a circular array buffer using `(index + 1) % capacity` to prevent memory waste. A queue can also be built from two stacks (inbox and outbox): pouring inbox into outbox only when outbox is empty achieves O(1) amortized dequeue. A monotonic deque (double-ended queue) supports O(1) pops from both ends—evicting out-of-window indices from the front and dominated smaller values from the back—to compute Sliding Window Maximum in O(n).",
     "coreQuestions": [
       {
         "order": 1,
@@ -1118,7 +1118,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "implement-queue-using-stacks",
         "leetcodeUrl": "https://leetcode.com/problems/implement-queue-using-stacks/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1126,7 +1126,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "design-circular-queue",
         "leetcodeUrl": "https://leetcode.com/problems/design-circular-queue/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1194,7 +1194,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "reverse-linked-list",
         "leetcodeUrl": "https://leetcode.com/problems/reverse-linked-list/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1202,7 +1202,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "remove-nth-node-from-end-of-list",
         "leetcodeUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1219,7 +1219,7 @@
     "dayNumber": 17,
     "phase": "Phase 3: Stacks, Queues & Linked Lists",
     "title": "Fast & Slow Pointers (Floyd's Cycle Detection)",
-    "theoryContent": "Floyd's Tortoise and Hare algorithm advances `slow` by 1 step and `fast` by 2 steps. If a cycle exists, `fast` closes the gap by 1 node per iteration and must meet `slow` in O(n) time and O(1) space\u2014never jumping over it. To find the exact cycle entry point, reset one pointer to `head` and advance both by 1 step; by modular distance equivalence (distance from head to entry equals meeting point to entry modulo cycle length), they collide at the cycle start. Also finds list midpoints in one pass.",
+    "theoryContent": "Floyd's Tortoise and Hare algorithm advances `slow` by 1 step and `fast` by 2 steps. If a cycle exists, `fast` closes the gap by 1 node per iteration and must meet `slow` in O(n) time and O(1) space—never jumping over it. To find the exact cycle entry point, reset one pointer to `head` and advance both by 1 step; by modular distance equivalence (distance from head to entry equals meeting point to entry modulo cycle length), they collide at the cycle start. Also finds list midpoints in one pass.",
     "coreQuestions": [
       {
         "order": 1,
@@ -1270,7 +1270,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "linked-list-cycle",
         "leetcodeUrl": "https://leetcode.com/problems/linked-list-cycle/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1278,7 +1278,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "reorder-list",
         "leetcodeUrl": "https://leetcode.com/problems/reorder-list/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1286,7 +1286,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "find-the-duplicate-number",
         "leetcodeUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -1295,7 +1295,7 @@
     "dayNumber": 18,
     "phase": "Phase 3: Stacks, Queues & Linked Lists",
     "title": "Doubly Linked Lists & Hash-Linked Hybrid Caches",
-    "theoryContent": "Doubly linked lists store both `prev` and `next` pointers, enabling O(1) deletion or promotion of any arbitrary node given only its reference\u2014unlike singly linked lists which need the predecessor. Pairing a Hash Map (`key -> node_pointer`) with a Doubly Linked List creates an O(1) LRU (Least Recently Used) Cache: the map provides O(1) key lookup while the list maintains recency order (head = most recent, tail = least recent). Sentinel head and tail nodes simplify all insertions and evictions to constant pointer swaps.",
+    "theoryContent": "Doubly linked lists store both `prev` and `next` pointers, enabling O(1) deletion or promotion of any arbitrary node given only its reference—unlike singly linked lists which need the predecessor. Pairing a Hash Map (`key -> node_pointer`) with a Doubly Linked List creates an O(1) LRU (Least Recently Used) Cache: the map provides O(1) key lookup while the list maintains recency order (head = most recent, tail = least recent). Sentinel head and tail nodes simplify all insertions and evictions to constant pointer swaps.",
     "coreQuestions": [
       {
         "order": 1,
@@ -1346,7 +1346,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "merge-two-sorted-lists",
         "leetcodeUrl": "https://leetcode.com/problems/merge-two-sorted-lists/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1354,7 +1354,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "copy-list-with-random-pointer",
         "leetcodeUrl": "https://leetcode.com/problems/copy-list-with-random-pointer/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1362,7 +1362,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "lru-cache",
         "leetcodeUrl": "https://leetcode.com/problems/lru-cache/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -1422,7 +1422,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "invert-binary-tree",
         "leetcodeUrl": "https://leetcode.com/problems/invert-binary-tree/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1430,7 +1430,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "binary-tree-right-side-view",
         "leetcodeUrl": "https://leetcode.com/problems/binary-tree-right-side-view/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1438,7 +1438,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "construct-binary-tree-from-preorder-and-inorder-traversal",
         "leetcodeUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -1498,7 +1498,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "average-of-levels-in-binary-tree",
         "leetcodeUrl": "https://leetcode.com/problems/average-of-levels-in-binary-tree/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1506,7 +1506,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "binary-tree-level-order-traversal",
         "leetcodeUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1514,7 +1514,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "binary-tree-zigzag-level-order-traversal",
         "leetcodeUrl": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -1574,7 +1574,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "diameter-of-binary-tree",
         "leetcodeUrl": "https://leetcode.com/problems/diameter-of-binary-tree/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1582,7 +1582,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "count-good-nodes-in-binary-tree",
         "leetcodeUrl": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1599,7 +1599,7 @@
     "dayNumber": 22,
     "phase": "Phase 4: Trees, BSTs, Heaps & Tries",
     "title": "Binary Search Trees (BST) & Inorder Monotonicity",
-    "theoryContent": "A Binary Search Tree enforces a global ordering invariant: every node in a node's left subtree is strictly less than the node, and every node in its right subtree is strictly greater. Checking only immediate children is a classic bug\u2014validation requires propagating `(min_bound, max_bound)` ranges down the recursion or verifying strictly increasing Inorder traversal. Balanced BSTs (AVL, Red-Black) guarantee O(log n) search, insert, delete, and predecessor/successor queries, whereas unbalanced insertion of sorted data degrades a BST into an O(n) linked list.",
+    "theoryContent": "A Binary Search Tree enforces a global ordering invariant: every node in a node's left subtree is strictly less than the node, and every node in its right subtree is strictly greater. Checking only immediate children is a classic bug—validation requires propagating `(min_bound, max_bound)` ranges down the recursion or verifying strictly increasing Inorder traversal. Balanced BSTs (AVL, Red-Black) guarantee O(log n) search, insert, delete, and predecessor/successor queries, whereas unbalanced insertion of sorted data degrades a BST into an O(n) linked list.",
     "coreQuestions": [
       {
         "order": 1,
@@ -1650,7 +1650,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "search-in-a-binary-search-tree",
         "leetcodeUrl": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1658,7 +1658,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "validate-binary-search-tree",
         "leetcodeUrl": "https://leetcode.com/problems/validate-binary-search-tree/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1666,7 +1666,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "kth-smallest-element-in-a-bst",
         "leetcodeUrl": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -1726,7 +1726,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "balanced-binary-tree",
         "leetcodeUrl": "https://leetcode.com/problems/balanced-binary-tree/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1734,7 +1734,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "lowest-common-ancestor-of-a-binary-tree",
         "leetcodeUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1751,7 +1751,7 @@
     "dayNumber": 24,
     "phase": "Phase 4: Trees, BSTs, Heaps & Tries",
     "title": "Binary Heaps, Priority Queues & Top-K Pattern",
-    "theoryContent": "A binary heap is a complete binary tree stored compactly in an array (parent at `(i-1)//2`, children at `2i+1` and `2i+2`), satisfying the heap-order property (min-heap: parent <= children; max-heap: parent >= children). Push (sift-up) and pop (sift-down) take O(log n), peek takes O(1), and bottom-up Floyd's heapify builds a heap in O(n) time\u2014not O(n log n)\u2014because most nodes sit near the leaves with small sift distances. For Top-K largest elements, maintain a min-heap of fixed size k for O(n log k) time and O(k) space.",
+    "theoryContent": "A binary heap is a complete binary tree stored compactly in an array (parent at `(i-1)//2`, children at `2i+1` and `2i+2`), satisfying the heap-order property (min-heap: parent <= children; max-heap: parent >= children). Push (sift-up) and pop (sift-down) take O(log n), peek takes O(1), and bottom-up Floyd's heapify builds a heap in O(n) time—not O(n log n)—because most nodes sit near the leaves with small sift distances. For Top-K largest elements, maintain a min-heap of fixed size k for O(n log k) time and O(k) space.",
     "coreQuestions": [
       {
         "order": 1,
@@ -1802,7 +1802,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "last-stone-weight",
         "leetcodeUrl": "https://leetcode.com/problems/last-stone-weight/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1810,7 +1810,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "k-closest-points-to-origin",
         "leetcodeUrl": "https://leetcode.com/problems/k-closest-points-to-origin/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -1818,7 +1818,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "task-scheduler",
         "leetcodeUrl": "https://leetcode.com/problems/task-scheduler/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -1878,7 +1878,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "kth-largest-element-in-a-stream",
         "leetcodeUrl": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1903,7 +1903,7 @@
     "dayNumber": 26,
     "phase": "Phase 5: Tries, Recursion & Backtracking",
     "title": "Tries (Prefix Trees) & Wildcard Search",
-    "theoryContent": "A Trie (prefix tree) stores strings by sharing common prefixes along root-to-node edges, where each node contains a child array (size 26 for lowercase English) or hash map plus an `is_end` boolean flag. Insert, exact search, and prefix lookup (`startsWith`) all run in O(L) time where L is the word length\u2014completely independent of the number of stored words N, and with zero hash collisions. Tries excel at autocomplete, dictionary prefix pruning in grid searches (Word Search II), and wildcard matching via DFS branching on `.`.",
+    "theoryContent": "A Trie (prefix tree) stores strings by sharing common prefixes along root-to-node edges, where each node contains a child array (size 26 for lowercase English) or hash map plus an `is_end` boolean flag. Insert, exact search, and prefix lookup (`startsWith`) all run in O(L) time where L is the word length—completely independent of the number of stored words N, and with zero hash collisions. Tries excel at autocomplete, dictionary prefix pruning in grid searches (Word Search II), and wildcard matching via DFS branching on `.`.",
     "coreQuestions": [
       {
         "order": 1,
@@ -1954,7 +1954,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "longest-common-prefix",
         "leetcodeUrl": "https://leetcode.com/problems/longest-common-prefix/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -1962,7 +1962,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "implement-trie-prefix-tree",
         "leetcodeUrl": "https://leetcode.com/problems/implement-trie-prefix-tree/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2030,7 +2030,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "sum-of-all-subset-xor-totals",
         "leetcodeUrl": "https://leetcode.com/problems/sum-of-all-subset-xor-totals/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2038,7 +2038,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "subsets-ii",
         "leetcodeUrl": "https://leetcode.com/problems/subsets-ii/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2046,7 +2046,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "combination-sum",
         "leetcodeUrl": "https://leetcode.com/problems/combination-sum/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -2106,7 +2106,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "binary-watch",
         "leetcodeUrl": "https://leetcode.com/problems/binary-watch/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2114,7 +2114,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "permutations",
         "leetcodeUrl": "https://leetcode.com/problems/permutations/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2122,7 +2122,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "palindrome-partitioning",
         "leetcodeUrl": "https://leetcode.com/problems/palindrome-partitioning/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -2131,7 +2131,7 @@
     "dayNumber": 29,
     "phase": "Phase 5: Tries, Recursion & Backtracking",
     "title": "Constraint Satisfaction & Grid Backtracking",
-    "theoryContent": "Constraint Satisfaction Problems (CSPs) like N-Queens or Sudoku place choices sequentially while pruning any invalid state immediately before recursing\u2014turning intractable brute force into feasible search. In N-Queens, placing one queen per row reduces checks to columns, main diagonals (`row - col` is constant), and anti-diagonals (`row + col` is constant) tracked in O(1) via hash sets or bitmasks. In grid backtracking (Word Search), mark cells visited before recursing to 4 neighbors and unmark on backtrack so other paths can reuse the cell.",
+    "theoryContent": "Constraint Satisfaction Problems (CSPs) like N-Queens or Sudoku place choices sequentially while pruning any invalid state immediately before recursing—turning intractable brute force into feasible search. In N-Queens, placing one queen per row reduces checks to columns, main diagonals (`row - col` is constant), and anti-diagonals (`row + col` is constant) tracked in O(1) via hash sets or bitmasks. In grid backtracking (Word Search), mark cells visited before recursing to 4 neighbors and unmark on backtrack so other paths can reuse the cell.",
     "coreQuestions": [
       {
         "order": 1,
@@ -2182,7 +2182,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "flood-fill",
         "leetcodeUrl": "https://leetcode.com/problems/flood-fill/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2190,7 +2190,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "word-search",
         "leetcodeUrl": "https://leetcode.com/problems/word-search/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2258,7 +2258,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "find-if-path-exists-in-graph",
         "leetcodeUrl": "https://leetcode.com/problems/find-if-path-exists-in-graph/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2266,7 +2266,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "number-of-islands",
         "leetcodeUrl": "https://leetcode.com/problems/number-of-islands/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2274,7 +2274,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "clone-graph",
         "leetcodeUrl": "https://leetcode.com/problems/clone-graph/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -2283,7 +2283,7 @@
     "dayNumber": 31,
     "phase": "Phase 6: Graphs & Shortest Paths",
     "title": "Multi-Source BFS & Unweighted Shortest Paths",
-    "theoryContent": "Standard BFS finds the shortest path in unweighted graphs in O(V + E) because nodes are explored in non-decreasing order of edge distance. Multi-Source BFS generalizes this by enqueuing ALL starting sources simultaneously at distance 0 before beginning the loop\u2014conceptually equivalent to connecting a virtual super-source to every source. This computes the minimum distance from every node to its nearest source in a single O(V + E) pass (e.g., Rotting Oranges, 01 Matrix), avoiding O(S * (V + E)) repeated BFS runs. Always mark nodes visited upon enqueuing, not dequeuing.",
+    "theoryContent": "Standard BFS finds the shortest path in unweighted graphs in O(V + E) because nodes are explored in non-decreasing order of edge distance. Multi-Source BFS generalizes this by enqueuing ALL starting sources simultaneously at distance 0 before beginning the loop—conceptually equivalent to connecting a virtual super-source to every source. This computes the minimum distance from every node to its nearest source in a single O(V + E) pass (e.g., Rotting Oranges, 01 Matrix), avoiding O(S * (V + E)) repeated BFS runs. Always mark nodes visited upon enqueuing, not dequeuing.",
     "coreQuestions": [
       {
         "order": 1,
@@ -2334,7 +2334,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "island-perimeter",
         "leetcodeUrl": "https://leetcode.com/problems/island-perimeter/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2342,7 +2342,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "rotting-oranges",
         "leetcodeUrl": "https://leetcode.com/problems/rotting-oranges/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2359,7 +2359,7 @@
     "dayNumber": 32,
     "phase": "Phase 6: Graphs & Shortest Paths",
     "title": "Directed Acyclic Graphs (DAGs) & Topological Sort",
-    "theoryContent": "A topological ordering of a Directed Acyclic Graph (DAG) arranges vertices linearly so every directed edge u -> v places u before v\u2014essential for course prerequisites, build systems, and task scheduling. A valid topological sort exists if and only if the graph has no directed cycles. Kahn's Algorithm (BFS) computes in-degrees, enqueues 0-in-degree nodes, and decrements neighbors' in-degrees; if processed count < V, a cycle exists. DFS-based topological sort uses 3-color states (unvisited, visiting/in-stack, visited) to detect back-edge cycles and appends postorder reversed. Both run in O(V + E).",
+    "theoryContent": "A topological ordering of a Directed Acyclic Graph (DAG) arranges vertices linearly so every directed edge u -> v places u before v—essential for course prerequisites, build systems, and task scheduling. A valid topological sort exists if and only if the graph has no directed cycles. Kahn's Algorithm (BFS) computes in-degrees, enqueues 0-in-degree nodes, and decrements neighbors' in-degrees; if processed count < V, a cycle exists. DFS-based topological sort uses 3-color states (unvisited, visiting/in-stack, visited) to detect back-edge cycles and appends postorder reversed. Both run in O(V + E).",
     "coreQuestions": [
       {
         "order": 1,
@@ -2410,7 +2410,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "find-the-town-judge",
         "leetcodeUrl": "https://leetcode.com/problems/find-the-town-judge/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2418,7 +2418,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "course-schedule",
         "leetcodeUrl": "https://leetcode.com/problems/course-schedule/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2426,7 +2426,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "course-schedule-ii",
         "leetcodeUrl": "https://leetcode.com/problems/course-schedule-ii/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -2435,7 +2435,7 @@
     "dayNumber": 33,
     "phase": "Phase 6: Graphs & Shortest Paths",
     "title": "Disjoint Set Union (Union-Find)",
-    "theoryContent": "Disjoint Set Union (DSU) maintains a partition of elements into disjoint sets supporting two operations: `find(x)` (returns set representative) and `union(x, y)` (merges two sets). Combining Path Compression (flattening parent pointers directly to the root during `find`) with Union by Rank or Size (attaching the shorter/smaller tree under the taller/larger root) yields O(alpha(n)) amortized time per operation\u2014where alpha(n) is the inverse Ackermann function (<= 4 for all practical n). Ideal for dynamic connectivity, counting components, and undirected cycle detection (when `find(u) == find(v)` before adding edge (u, v)).",
+    "theoryContent": "Disjoint Set Union (DSU) maintains a partition of elements into disjoint sets supporting two operations: `find(x)` (returns set representative) and `union(x, y)` (merges two sets). Combining Path Compression (flattening parent pointers directly to the root during `find`) with Union by Rank or Size (attaching the shorter/smaller tree under the taller/larger root) yields O(alpha(n)) amortized time per operation—where alpha(n) is the inverse Ackermann function (<= 4 for all practical n). Ideal for dynamic connectivity, counting components, and undirected cycle detection (when `find(u) == find(v)` before adding edge (u, v)).",
     "coreQuestions": [
       {
         "order": 1,
@@ -2486,7 +2486,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "find-center-of-star-graph",
         "leetcodeUrl": "https://leetcode.com/problems/find-center-of-star-graph/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2494,7 +2494,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "number-of-provinces",
         "leetcodeUrl": "https://leetcode.com/problems/number-of-provinces/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2502,7 +2502,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "redundant-connection",
         "leetcodeUrl": "https://leetcode.com/problems/redundant-connection/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -2562,7 +2562,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "destination-city",
         "leetcodeUrl": "https://leetcode.com/problems/destination-city/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2570,7 +2570,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "network-delay-time",
         "leetcodeUrl": "https://leetcode.com/problems/network-delay-time/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2578,7 +2578,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "cheapest-flights-within-k-stops",
         "leetcodeUrl": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -2638,7 +2638,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "path-crossing",
         "leetcodeUrl": "https://leetcode.com/problems/path-crossing/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2646,7 +2646,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "min-cost-to-connect-all-points",
         "leetcodeUrl": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2714,7 +2714,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "climbing-stairs",
         "leetcodeUrl": "https://leetcode.com/problems/climbing-stairs/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2722,7 +2722,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "house-robber",
         "leetcodeUrl": "https://leetcode.com/problems/house-robber/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2730,7 +2730,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "decode-ways",
         "leetcodeUrl": "https://leetcode.com/problems/decode-ways/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -2790,7 +2790,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "min-cost-climbing-stairs",
         "leetcodeUrl": "https://leetcode.com/problems/min-cost-climbing-stairs/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2798,7 +2798,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "partition-equal-subset-sum",
         "leetcodeUrl": "https://leetcode.com/problems/partition-equal-subset-sum/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2806,7 +2806,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "coin-change",
         "leetcodeUrl": "https://leetcode.com/problems/coin-change/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -2866,7 +2866,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "is-subsequence",
         "leetcodeUrl": "https://leetcode.com/problems/is-subsequence/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2874,7 +2874,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "longest-increasing-subsequence",
         "leetcodeUrl": "https://leetcode.com/problems/longest-increasing-subsequence/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2882,7 +2882,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "word-break",
         "leetcodeUrl": "https://leetcode.com/problems/word-break/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -2942,7 +2942,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "pascal-s-triangle",
         "leetcodeUrl": "https://leetcode.com/problems/pascal-s-triangle/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -2950,7 +2950,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "longest-common-subsequence",
         "leetcodeUrl": "https://leetcode.com/problems/longest-common-subsequence/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -2958,7 +2958,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "edit-distance",
         "leetcodeUrl": "https://leetcode.com/problems/edit-distance/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -3018,7 +3018,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "divisor-game",
         "leetcodeUrl": "https://leetcode.com/problems/divisor-game/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -3026,7 +3026,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "best-time-to-buy-and-sell-stock-with-cooldown",
         "leetcodeUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -3043,7 +3043,7 @@
     "dayNumber": 41,
     "phase": "Phase 8: Greedy, Intervals, Bits, Math & Range Queries",
     "title": "Greedy Algorithms & Exchange Argument",
-    "theoryContent": "A Greedy algorithm makes the locally optimal choice at every step without reconsidering past decisions, achieving O(n) or O(n log n) time. Unlike DP, greedy only works when a problem satisfies both Optimal Substructure and the Greedy Choice Property\u2014proved rigorously via an Exchange Argument (showing any optimal solution can swap its first differing choice for the greedy choice without worsening the outcome). Classic patterns include furthest-reach tracking (Jump Game), Kadane's algorithm (resetting negative running sums), and circular deficit-reset (Gas Station).",
+    "theoryContent": "A Greedy algorithm makes the locally optimal choice at every step without reconsidering past decisions, achieving O(n) or O(n log n) time. Unlike DP, greedy only works when a problem satisfies both Optimal Substructure and the Greedy Choice Property—proved rigorously via an Exchange Argument (showing any optimal solution can swap its first differing choice for the greedy choice without worsening the outcome). Classic patterns include furthest-reach tracking (Jump Game), Kadane's algorithm (resetting negative running sums), and circular deficit-reset (Gas Station).",
     "coreQuestions": [
       {
         "order": 1,
@@ -3094,7 +3094,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "assign-cookies",
         "leetcodeUrl": "https://leetcode.com/problems/assign-cookies/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -3102,7 +3102,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "jump-game",
         "leetcodeUrl": "https://leetcode.com/problems/jump-game/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -3110,7 +3110,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "gas-station",
         "leetcodeUrl": "https://leetcode.com/problems/gas-station/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -3119,7 +3119,7 @@
     "dayNumber": 42,
     "phase": "Phase 8: Greedy, Intervals, Bits, Math & Range Queries",
     "title": "Interval Scheduling & Sweep-Line Patterns",
-    "theoryContent": "Interval problems operate on `[start, end]` pairs and almost always begin with an O(n log n) sort. Sorting by start time enables single-pass merging of overlapping intervals (`next.start <= curr.end`). For Activity Selection / Non-overlapping Intervals (maximizing kept intervals), sorting by END time is strictly optimal because finishing earliest leaves maximum remaining capacity. Sweep-Line converts intervals into `(start, +1)` and `(end, -1)` events\u2014or uses a min-heap of active end times\u2014to compute peak overlap (Meeting Rooms II) in O(n log n).",
+    "theoryContent": "Interval problems operate on `[start, end]` pairs and almost always begin with an O(n log n) sort. Sorting by start time enables single-pass merging of overlapping intervals (`next.start <= curr.end`). For Activity Selection / Non-overlapping Intervals (maximizing kept intervals), sorting by END time is strictly optimal because finishing earliest leaves maximum remaining capacity. Sweep-Line converts intervals into `(start, +1)` and `(end, -1)` events—or uses a min-heap of active end times—to compute peak overlap (Meeting Rooms II) in O(n log n).",
     "coreQuestions": [
       {
         "order": 1,
@@ -3170,7 +3170,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "summary-ranges",
         "leetcodeUrl": "https://leetcode.com/problems/summary-ranges/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -3178,7 +3178,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "merge-intervals",
         "leetcodeUrl": "https://leetcode.com/problems/merge-intervals/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -3186,7 +3186,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "non-overlapping-intervals",
         "leetcodeUrl": "https://leetcode.com/problems/non-overlapping-intervals/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -3246,7 +3246,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "single-number",
         "leetcodeUrl": "https://leetcode.com/problems/single-number/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -3254,7 +3254,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "sum-of-two-integers",
         "leetcodeUrl": "https://leetcode.com/problems/sum-of-two-integers/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -3262,7 +3262,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "reverse-integer",
         "leetcodeUrl": "https://leetcode.com/problems/reverse-integer/",
-        "points": 60,
+        "points": 50,
         "order": 3
       }
     ]
@@ -3322,7 +3322,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "happy-number",
         "leetcodeUrl": "https://leetcode.com/problems/happy-number/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -3330,7 +3330,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "powx-n",
         "leetcodeUrl": "https://leetcode.com/problems/powx-n/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {
@@ -3398,7 +3398,7 @@
         "difficulty": "EASY",
         "leetcodeSlug": "range-sum-query-immutable",
         "leetcodeUrl": "https://leetcode.com/problems/range-sum-query-immutable/",
-        "points": 30,
+        "points": 10,
         "order": 1
       },
       {
@@ -3406,7 +3406,7 @@
         "difficulty": "MEDIUM",
         "leetcodeSlug": "range-sum-query-mutable",
         "leetcodeUrl": "https://leetcode.com/problems/range-sum-query-mutable/",
-        "points": 60,
+        "points": 50,
         "order": 2
       },
       {

@@ -71,23 +71,31 @@ flowchart LR
 - **Why this approach:**
   - Blocking both **prompt copying** (prevents pasting the question directly into external AI tools) and **answer pasting** (prevents pasting generated paragraphs) keeps Bedrock evaluations authentic while giving immediate visual feedback instead of silent failure.
 
-### E. Chrome Extension Gate & Webhook Readiness (`login-gate.tsx` + `/api/submissions/dsa`)
-- **Files:** `src/components/auth/login-gate.tsx`, `src/app/api/submissions/dsa/route.ts`
+### E. Chrome Extension Gate & Webhook Readiness (`extension-gate.tsx` + `/api/submissions/dsa`)
+- **Files:** `src/components/auth/extension-gate.tsx`, `src/app/api/submissions/dsa/route.ts`
 - **How it works:**
-  - Every visit to `/login` renders `LoginGate` first (React state resets on mount, so it always displays the extension install steps before revealing `LoginForm` upon clicking **Proceed to Log In**).
+  - Every visit to `/login` or `/signup` renders `ExtensionGate` first (React state resets on mount, so it always displays the extension install steps before revealing `LoginForm`/`SignupForm` upon clicking **Continue**).
   - `POST /api/submissions/dsa` accepts `{ problemId?, leetcodeSlug?, status, leetcodeSubmissionId?, language?, runtimeMs?, source }` authenticated via the user's Better Auth session cookie.
   - While `isTestMode === true` (before Jan 5), a **Test Sync** button (`source: "TEST_SIMULATED"`) lets you test DSA point awards and streaks without the Chrome extension; once the challenge goes live, `TEST_SIMULATED` is rejected with `403` and only `"EXTENSION"` submissions are accepted.
 - **Why this approach:**
   - Decouples the web platform from the Chrome extension build: when the extension is ready, it only needs to `POST` to `/api/submissions/dsa` with `leetcodeSlug` and `status: "ACCEPTED"` using the browser's authenticated session cookie.
 
-### F. Points, Streak & Leaderboard Aggregation (`scoring.ts`)
-- **File:** `src/lib/scoring.ts`
-- **How it works:**
-  - `syncUserPointsAndStreak(userId, activeDay)` aggregates accepted `DsaSubmission` points (`Easy +30`, `Medium +60`, `Hard +100`) and `CoreSubmission` scores (`0..40` each), then updates `currentStreak`, `longestStreak`, and `streakBonusPoints` (`+15` per newly completed active day).
-  - Consecutive tracking compares `user.lastActiveDay` against `activeDay` (`lastActiveDay === activeDay - 1` increments streak; otherwise resets to `1`; same-day submissions don't double-count).
-- **Why this approach:**
-  - **Materialized totals on `user`:** Storing `totalPoints`, `dsaPoints`, `corePoints`, and `streakBonusPoints` directly on `user` (with a descending index on `totalPoints`) makes `GET /api/leaderboard` a single fast indexed query instead of expensive multi-table `SUM()` joins on every page load.
-  - **Day-number streak tracking:** Comparing `dayNumber` (`1..45`) rather than raw JS timestamps avoids midnight/UTC-vs-IST drift bugs.
+### F. Fair Hybrid Scoring, AI Question Ranking & Redis Leaderboard (`scoring-constants.ts`, `scoring.ts`, `redis.ts`, `leaderboard-redis.ts`)
+- **Files:** `src/lib/scoring-constants.ts`, `src/lib/scoring.ts`, `src/lib/redis.ts`, `src/lib/leaderboard-redis.ts`, `src/app/api/leaderboard/route.ts`, `src/app/api/leaderboard/me/route.ts`
+- **Total Score Formula:**
+  - `totalPoints = dsaPoints + corePoints + aiRankBonus + streakBonusPoints`
+  - **DSA Difficulty (`dsaPoints`):** `Easy +10`, `Medium +50`, `Hard +100` (unique `ACCEPTED` problems only; non-accepted attempts never advance streaks).
+  - **AI Theory Quality (`corePoints`):** `0..40` points per question from Amazon Bedrock (or keyword rubric fallback), computed from `llmScore / 10 * 40`. Re-evaluations preserve the best score *and* matching metadata.
+  - **Per-Question AI Ranking (`aiRankBonus`):** Each Core Theory question stores respondent `llmScore` values in a Redis Sorted Set (`cb:q:{questionId}:ranks`). Standard competition ranks (`1, 2, 2, 4`) are mapped to a **quality-weighted percentile rank bonus**: `Math.round(percentile * (llmScore / 10) * 10)` (`0..10` pts/question). This rewards ranking high without letting weak answers farm bonus points on quiet questions.
+  - **Streak Bonus (`streakBonusPoints`):** `effectiveCurrentStreak * 5` (e.g., 10-day streak = `+50` pts). If a user misses a full day (`lastActiveDay < activeDay - 1`), their active streak resets to **`0`** on read (`streakBonusPoints = 0`).
+- **Redis (`ioredis`) Architecture:**
+  - Scope-ready keyspace (`cb:lb:{scope}:total|dsa|ai|streak` + `cb:lb:{scope}:meta:{userId}`) supports both `"global"` and future multi-challenge slugs.
+  - Packs primary score + deterministic tie-breakers (`streak`, `dsaPoints`) into exact safe integers inside Redis Sorted Sets.
+  - Gracefully falls back to **PostgreSQL** and then **Preview Mode** if `REDIS_URL` is not configured or temporarily unreachable.
+- **API Endpoints:**
+  - `GET /api/leaderboard?sort=total|dsa|ai|streak&scope=global&search=...&includeBots=true&page=1&pageSize=20`
+  - `POST /api/leaderboard` (authenticated resync / recompute into Redis)
+  - `GET /api/leaderboard/me` (authenticated user's per-question AI rank breakdown & live streak decay state)
 
 ### G. Security Hardening & Graceful Offline Fallback
 - **Open-redirect guard (`login-form.tsx`):** `callbackUrl` is validated with `rawCallback.startsWith("/") && !rawCallback.startsWith("//")` so crafted links like `/login?callbackUrl=https://evil.com` cannot redirect off-site.
@@ -114,12 +122,17 @@ Stores every registered participant (and seeded test leaderboard competitors) al
 | `image` | `String?` | `https://...` | Avatar URL (e.g., from GitHub/Google OAuth) |
 | `username` | `String?` (Unique) | `"aarav_opt"` | Normalized lowercase handle for username login & leaderboard |
 | `displayUsername` | `String?` | `"aarav_opt"` | Display-cased handle |
-| `totalPoints` | `Int` (Indexed DESC) | `347` | `dsaPoints + corePoints + streakBonusPoints`; primary leaderboard sort key |
-| `dsaPoints` | `Int` | `190` | Sum of accepted `DsaSubmission.pointsAwarded` |
-| `corePoints` | `Int` | `112` | Sum of `CoreSubmission.score` |
-| `streakBonusPoints` | `Int` | `45` | Cumulative streak bonus (`+15` per active day streak) |
-| `currentStreak` | `Int` | `3` | Active consecutive days completed |
-| `longestStreak` | `Int` | `3` | Highest consecutive day streak achieved |
+| `totalPoints` | `Int` (Indexed DESC) | `842` | `dsaPoints + corePoints + aiRankBonus + streakBonusPoints`; primary leaderboard sort key |
+| `dsaPoints` | `Int` | `650` | Sum of accepted `DsaSubmission` difficulty points (`Easy +10`, `Medium +50`, `Hard +100`) |
+| `corePoints` | `Int` | `114` | Sum of best `CoreSubmission.score` (`0..40` each) |
+| `aiRankBonus` | `Int` | `28` | Sum of quality-weighted per-question AI rank bonuses (`0..10` each) |
+| `aiAvgScore` | `Float` | `9.5` | Average `llmScore` across answered Core Theory questions (`0..10`) |
+| `aiAvgRank` | `Float?` | `1.3` | Average competition rank across answered Core Theory questions |
+| `aiQuestionsAnswered` | `Int` | `3` | Total graded Core Theory questions |
+| `easySolved` / `mediumSolved` / `hardSolved` | `Int` | `10 / 7 / 3` | Accepted DSA problem counts by difficulty |
+| `streakBonusPoints` | `Int` | `50` | Active streak bonus (`effectiveCurrentStreak * 5`; `0` if missed a day) |
+| `currentStreak` | `Int` | `10` | Active consecutive days completed (decays to `0` on read if a day was missed) |
+| `longestStreak` | `Int` | `10` | Highest consecutive day streak achieved |
 | `lastActiveDay` | `Int?` | `1` (`1..45`) | Last challenge `dayNumber` where user earned a submission |
 | `isSeededBot` | `Boolean` | `false` / `true` | Flags pre-launch test leaderboard accounts so they can be purged cleanly before Jan 5 |
 | `createdAt`, `updatedAt` | `DateTime` | Timestamps | Account audit timestamps |
@@ -206,7 +219,7 @@ Stores the 3 LeetCode coding problems per day (`45 × 3 = 135` rows).
 | `difficulty` | `Difficulty` Enum | `EASY` \| `MEDIUM` \| `HARD` | Badge styling and difficulty tier |
 | `leetcodeSlug` | `String` (Indexed) | `"contains-duplicate"` | Lookup key used by the Chrome extension webhook (`POST /api/submissions/dsa`) |
 | `leetcodeUrl` | `String` | `"https://leetcode.com/problems/contains-duplicate/"` | External redirect target for "Solve on LeetCode" |
-| `points` | `Int` | `30` (Easy) / `60` (Medium) / `100` (Hard) | Points awarded upon `ACCEPTED` status |
+| `points` | `Int` | `10` (Easy) / `50` (Medium) / `100` (Hard) | Points awarded upon `ACCEPTED` status |
 
 ---
 
@@ -221,6 +234,8 @@ Stores a user's written answer and Amazon Bedrock evaluation for a `CoreQuestion
 | `answer` | `String` | User's typed explanation | Pre-fills textarea on reload & sent to Bedrock |
 | `score` | `Int` | `0..40` | Points counted toward `User.corePoints` |
 | `llmScore` | `Float` | `0.0..10.0` | Raw 10-point score returned by Bedrock/rubric |
+| `aiRank` | `Int?` | `1` | User's competition rank (`1, 2, 2, 4`) on this question |
+| `aiRankPoints` | `Int` | `0..10` | Quality-weighted percentile rank bonus (`percentile * (llmScore/10) * 10`) |
 | `matchedKeywords` | `String[]` | `["doubling", "amortized analysis"]` | Rendered as emerald chips under feedback |
 | `missingKeywords` | `String[]` | `["geometric growth", ...]` | Rendered as muted hints under feedback |
 | `feedback` | `String` | 2-sentence critique | Displayed below the answer box |
@@ -238,7 +253,7 @@ Stores LeetCode submission status captured by the Chrome extension (or Test Mode
 | `userId` | `String` (FK → `user.id`, Cascade) | User ID | Links to participant |
 | `problemId` | `String` (FK → `dsa_problem.id`, Cascade) | Problem ID | Links to `DsaProblem` |
 | `status` | `SubmissionStatus` Enum | `PENDING` \| `ACCEPTED` \| `WRONG_ANSWER` \| `TIME_LIMIT_EXCEEDED` | Controls solved badge & point eligibility |
-| `pointsAwarded` | `Int` | `30`, `60`, `100`, or `0` | Summed into `User.dsaPoints` when `ACCEPTED` |
+| `pointsAwarded` | `Int` | `10`, `50`, `100`, or `0` | Summed into `User.dsaPoints` when `ACCEPTED` |
 | `leetcodeSubmissionId` | `String?` | `"149283741"` | Optional LeetCode submission ID from Chrome extension |
 | `language` | `String?` | `"TypeScript"` / `"C++"` | Language reported by extension |
 | `runtimeMs` | `Int?` | `42` | Runtime in milliseconds reported by extension |
@@ -262,6 +277,10 @@ Stores LeetCode submission status captured by the Chrome extension (or Test Mode
 Add your AWS Bedrock credentials to `my-app/.env` (placeholders are already present; see `.env.example`):
 
 ```env
+UPSTASH_REDIS_REST_URL="https://your-db.upstash.io"
+UPSTASH_REDIS_REST_TOKEN="your-upstash-token"
+# Optional alternative if not using Upstash:
+# REDIS_URL="redis://127.0.0.1:6379"
 CHALLENGE_START_DATE="2027-01-05"
 
 AWS_REGION="us-east-1"

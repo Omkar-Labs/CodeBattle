@@ -110,6 +110,8 @@ export function CoreQuestionsPanel({
                   answer: data.submission.answer,
                   score: data.submission.score,
                   llmScore: data.submission.llmScore,
+                  aiRank: data.submission.aiRank ?? null,
+                  aiRankPoints: data.submission.aiRankPoints ?? 0,
                   matchedKeywords: data.submission.matchedKeywords,
                   missingKeywords: data.submission.missingKeywords,
                   feedback: data.submission.feedback,
@@ -154,7 +156,8 @@ export function CoreQuestionsPanel({
         <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
           Your responses are evaluated by{" "}
           <span className="font-medium text-zinc-200">Amazon Bedrock</span>{" "}
-          against 7 hidden technical keywords per question (up to 40 pts each).
+          against 7 hidden technical keywords per question (up to 40 quality pts
+          + up to 10 AI rank bonus pts).
         </p>
 
         {copyBlockedNotice && (
@@ -204,10 +207,11 @@ export function CoreQuestionsPanel({
                 <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 tabular-nums">
                   <CheckCircle2 className="size-3" aria-hidden="true" />
                   {sub.score}/{q.maxPoints} pts ({sub.llmScore}/10)
+                  {sub.aiRank !== null ? ` · #${sub.aiRank} (+${sub.aiRankPoints}r)` : ""}
                 </span>
               ) : (
                 <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
-                  Max {q.maxPoints} pts
+                  Max {q.maxPoints} + 10 rank pts
                 </span>
               )}
             </div>

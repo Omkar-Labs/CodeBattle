@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getServerSession } from "@/lib/auth-session";
 import { checkDayAccess, getChallengeWindow } from "@/lib/challenge-schedule";
 import { syncUserPointsAndStreak } from "@/lib/scoring";
+import { getDifficultyPoints } from "@/lib/scoring-constants";
 
 const dsaSubmissionSchema = z
   .object({
@@ -90,7 +91,7 @@ export async function POST(request: Request) {
 
     const isAccepted =
       parsed.data.status === "ACCEPTED" || existing?.status === "ACCEPTED";
-    const pointsAwarded = isAccepted ? problem.points : 0;
+    const pointsAwarded = isAccepted ? getDifficultyPoints(problem.difficulty) : 0;
 
     const submission = await prisma.dsaSubmission.upsert({
       where: {
@@ -121,9 +122,11 @@ export async function POST(request: Request) {
       },
     });
 
+    // Only advance streak & bonus when the submission is ACCEPTED
     const stats = await syncUserPointsAndStreak(
       session.user.id,
-      windowInfo.activeDay
+      windowInfo.activeDay,
+      { qualifyingActivity: parsed.data.status === "ACCEPTED" }
     );
 
     return NextResponse.json({ submission, stats });

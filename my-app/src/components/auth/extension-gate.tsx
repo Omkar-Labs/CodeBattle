@@ -29,7 +29,7 @@ const SETUP_STEPS = [
     number: "03",
     title: "Automatic points & streak tracking",
     description:
-      "Accepted solutions award Easy (+30), Medium (+60), or Hard (+100) pts straight to your rank.",
+      "Accepted solutions award Easy (+10), Medium (+50), or Hard (+100) pts straight to your rank.",
   },
 ];
 
@@ -113,7 +113,7 @@ export function ExtensionGate({ mode }: { mode: "login" | "signup" }) {
                   Accepted · 14 ms
                 </span>
                 <span className="font-semibold text-primary tabular-nums">
-                  +30 pts
+                  +10 pts
                 </span>
               </div>
             </div>

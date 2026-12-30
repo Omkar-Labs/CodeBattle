@@ -74,11 +74,31 @@ export async function POST(request: Request) {
           questionId: question.id,
         },
       },
-      select: { score: true },
+      select: {
+        score: true,
+        llmScore: true,
+        matchedKeywords: true,
+        missingKeywords: true,
+        feedback: true,
+        evaluationSource: true,
+      },
     });
 
-    // Preserve best score if the user refines their answer
-    const finalScore = Math.max(existing?.score ?? 0, evaluation.pointsAwarded);
+    // Preserve the best score AND matching evaluation metadata so UI never shows
+    // mismatched values like "40/40 pts (1.5/10)".
+    const improved = !existing || evaluation.pointsAwarded >= existing.score;
+    const finalScore = improved ? evaluation.pointsAwarded : existing.score;
+    const finalLlmScore = improved ? evaluation.llmScore : existing.llmScore;
+    const finalMatched = improved
+      ? evaluation.matchedKeywords
+      : existing.matchedKeywords;
+    const finalMissing = improved
+      ? evaluation.missingKeywords
+      : existing.missingKeywords;
+    const finalFeedback = improved ? evaluation.feedback : existing.feedback;
+    const finalSource = improved
+      ? evaluation.evaluationSource
+      : existing.evaluationSource;
 
     const submission = await prisma.coreSubmission.upsert({
       where: {
@@ -88,13 +108,13 @@ export async function POST(request: Request) {
         },
       },
       update: {
-        answer: parsed.data.answer,
+        answer: improved ? parsed.data.answer : undefined,
         score: finalScore,
-        llmScore: evaluation.llmScore,
-        matchedKeywords: evaluation.matchedKeywords,
-        missingKeywords: evaluation.missingKeywords,
-        feedback: evaluation.feedback,
-        evaluationSource: evaluation.evaluationSource,
+        llmScore: finalLlmScore,
+        matchedKeywords: finalMatched,
+        missingKeywords: finalMissing,
+        feedback: finalFeedback,
+        evaluationSource: finalSource,
         evaluatedAt: new Date(),
       },
       create: {
@@ -102,20 +122,34 @@ export async function POST(request: Request) {
         questionId: question.id,
         answer: parsed.data.answer,
         score: finalScore,
-        llmScore: evaluation.llmScore,
-        matchedKeywords: evaluation.matchedKeywords,
-        missingKeywords: evaluation.missingKeywords,
-        feedback: evaluation.feedback,
-        evaluationSource: evaluation.evaluationSource,
+        llmScore: finalLlmScore,
+        matchedKeywords: finalMatched,
+        missingKeywords: finalMissing,
+        feedback: finalFeedback,
+        evaluationSource: finalSource,
       },
     });
 
     const stats = await syncUserPointsAndStreak(
       session.user.id,
-      windowInfo.activeDay
+      windowInfo.activeDay,
+      {
+        qualifyingActivity: finalScore > 0,
+        questionId: question.id,
+      }
     );
 
-    return NextResponse.json({ submission, stats });
+    // Re-read submission so client gets updated per-question AI rank & bonus
+    const rankedSubmission = await prisma.coreSubmission.findUnique({
+      where: { id: submission.id },
+    });
+
+    return NextResponse.json({
+      submission: rankedSubmission ?? submission,
+      latestEvaluation: evaluation,
+      keptPreviousBest: !improved,
+      stats,
+    });
   } catch (error) {
     console.error("[POST /api/submissions/core]", error);
     return NextResponse.json(

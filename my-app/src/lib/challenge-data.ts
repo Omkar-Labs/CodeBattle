@@ -5,6 +5,18 @@ import {
   getChallengeWindow,
   type ChallengeWindow,
 } from "@/lib/challenge-schedule";
+import {
+  getLeaderboard,
+  type LeaderboardEntry,
+} from "@/lib/leaderboard-redis";
+import {
+  computeEffectiveStreak,
+  computeStreakBonus,
+  computeTotalScore,
+  getDifficultyPoints,
+} from "@/lib/scoring-constants";
+
+export type { LeaderboardEntry };
 
 export type DailyCoreQuestionDto = {
   id: string;
@@ -16,6 +28,8 @@ export type DailyCoreQuestionDto = {
     answer: string;
     score: number;
     llmScore: number;
+    aiRank: number | null;
+    aiRankPoints: number;
     matchedKeywords: string[];
     missingKeywords: string[];
     feedback: string;
@@ -47,6 +61,13 @@ export type UserArenaStats = {
   totalPoints: number;
   dsaPoints: number;
   corePoints: number;
+  aiRankBonus: number;
+  aiAvgScore: number;
+  aiAvgRank: number | null;
+  aiQuestionsAnswered: number;
+  easySolved: number;
+  mediumSolved: number;
+  hardSolved: number;
   streakBonusPoints: number;
   currentStreak: number;
   longestStreak: number;
@@ -66,22 +87,6 @@ export type DailyChallengePayload = {
   };
   stats: UserArenaStats;
   usingLocalFallback: boolean;
-};
-
-export type LeaderboardEntry = {
-  rank: number;
-  id: string;
-  name: string;
-  username: string | null;
-  image: string | null;
-  totalPoints: number;
-  dsaPoints: number;
-  corePoints: number;
-  streakBonusPoints: number;
-  currentStreak: number;
-  longestStreak: number;
-  isSeededBot: boolean;
-  isCurrentUser: boolean;
 };
 
 type JsonCurriculumDay = {
@@ -157,6 +162,13 @@ export async function getDailyChallengeForUser(
           totalPoints: true,
           dsaPoints: true,
           corePoints: true,
+          aiRankBonus: true,
+          aiAvgScore: true,
+          aiAvgRank: true,
+          aiQuestionsAnswered: true,
+          easySolved: true,
+          mediumSolved: true,
+          hardSolved: true,
           streakBonusPoints: true,
           currentStreak: true,
           longestStreak: true,
@@ -166,6 +178,43 @@ export async function getDailyChallengeForUser(
     ]);
 
     if (day) {
+      const effectiveStreak = user
+        ? computeEffectiveStreak(
+            user.currentStreak,
+            user.lastActiveDay,
+            windowInfo.activeDay
+          )
+        : 0;
+      const streakBonusPoints = computeStreakBonus(effectiveStreak);
+      const stats: UserArenaStats = user
+        ? {
+            ...user,
+            currentStreak: effectiveStreak,
+            streakBonusPoints,
+            totalPoints: computeTotalScore({
+              dsaPoints: user.dsaPoints,
+              corePoints: user.corePoints,
+              aiRankBonus: user.aiRankBonus,
+              streakBonusPoints,
+            }),
+          }
+        : {
+            totalPoints: 0,
+            dsaPoints: 0,
+            corePoints: 0,
+            aiRankBonus: 0,
+            aiAvgScore: 0,
+            aiAvgRank: null,
+            aiQuestionsAnswered: 0,
+            easySolved: 0,
+            mediumSolved: 0,
+            hardSolved: 0,
+            streakBonusPoints: 0,
+            currentStreak: 0,
+            longestStreak: 0,
+            lastActiveDay: null,
+          };
+
       return {
         window: windowInfo,
         day: {
@@ -187,6 +236,8 @@ export async function getDailyChallengeForUser(
                     answer: sub.answer,
                     score: sub.score,
                     llmScore: sub.llmScore,
+                    aiRank: sub.aiRank,
+                    aiRankPoints: sub.aiRankPoints,
                     matchedKeywords: sub.matchedKeywords,
                     missingKeywords: sub.missingKeywords,
                     feedback: sub.feedback,
@@ -205,12 +256,15 @@ export async function getDailyChallengeForUser(
               difficulty: p.difficulty,
               leetcodeSlug: p.leetcodeSlug,
               leetcodeUrl: p.leetcodeUrl,
-              points: p.points,
+              points: getDifficultyPoints(p.difficulty),
               submission: sub
                 ? {
                     id: sub.id,
                     status: sub.status,
-                    pointsAwarded: sub.pointsAwarded,
+                    pointsAwarded:
+                      sub.status === "ACCEPTED"
+                        ? getDifficultyPoints(p.difficulty)
+                        : 0,
                     language: sub.language,
                     runtimeMs: sub.runtimeMs,
                     source: sub.source,
@@ -220,15 +274,7 @@ export async function getDailyChallengeForUser(
             };
           }),
         },
-        stats: user ?? {
-          totalPoints: 0,
-          dsaPoints: 0,
-          corePoints: 0,
-          streakBonusPoints: 0,
-          currentStreak: 0,
-          longestStreak: 0,
-          lastActiveDay: null,
-        },
+        stats,
         usingLocalFallback: false,
       };
     }
@@ -265,7 +311,7 @@ export async function getDailyChallengeForUser(
         difficulty: p.difficulty,
         leetcodeSlug: p.leetcodeSlug,
         leetcodeUrl: p.leetcodeUrl,
-        points: p.points,
+        points: getDifficultyPoints(p.difficulty),
         submission: null,
       })),
     },
@@ -273,6 +319,13 @@ export async function getDailyChallengeForUser(
       totalPoints: 0,
       dsaPoints: 0,
       corePoints: 0,
+      aiRankBonus: 0,
+      aiAvgScore: 0,
+      aiAvgRank: null,
+      aiQuestionsAnswered: 0,
+      easySolved: 0,
+      mediumSolved: 0,
+      hardSolved: 0,
       streakBonusPoints: 0,
       currentStreak: 0,
       longestStreak: 0,
@@ -286,108 +339,15 @@ export async function getLeaderboardData(currentUserId?: string): Promise<{
   entries: LeaderboardEntry[];
   usingTestFallback: boolean;
 }> {
-  try {
-    const users = await prisma.user.findMany({
-      orderBy: [
-        { totalPoints: "desc" },
-        { currentStreak: "desc" },
-        { dsaPoints: "desc" },
-        { createdAt: "asc" },
-      ],
-      take: 50,
-      select: {
-        id: true,
-        name: true,
-        username: true,
-        image: true,
-        totalPoints: true,
-        dsaPoints: true,
-        corePoints: true,
-        streakBonusPoints: true,
-        currentStreak: true,
-        longestStreak: true,
-        isSeededBot: true,
-      },
-    });
+  const res = await getLeaderboard({
+    currentUserId,
+    page: 1,
+    pageSize: 50,
+    includeBots: true,
+  });
 
-    if (users.length > 0) {
-      return {
-        entries: users.map((u, idx) => ({
-          rank: idx + 1,
-          ...u,
-          isCurrentUser: Boolean(currentUserId && u.id === currentUserId),
-        })),
-        usingTestFallback: false,
-      };
-    }
-  } catch (err) {
-    console.warn("[getLeaderboardData] DB query failed, using test preview:", err);
-  }
-
-  // Test preview fallback when DB isn't migrated/seeded yet
   return {
-    usingTestFallback: true,
-    entries: [
-      {
-        rank: 1,
-        id: "preview-1",
-        name: "Aarav Sharma",
-        username: "aarav_opt",
-        image: null,
-        totalPoints: 347,
-        dsaPoints: 190,
-        corePoints: 112,
-        streakBonusPoints: 45,
-        currentStreak: 3,
-        longestStreak: 3,
-        isSeededBot: true,
-        isCurrentUser: false,
-      },
-      {
-        rank: 2,
-        id: "preview-2",
-        name: "Mira Kulkarni",
-        username: "mira_k",
-        image: null,
-        totalPoints: 298,
-        dsaPoints: 160,
-        corePoints: 108,
-        streakBonusPoints: 30,
-        currentStreak: 2,
-        longestStreak: 2,
-        isSeededBot: true,
-        isCurrentUser: false,
-      },
-      {
-        rank: 3,
-        id: "preview-3",
-        name: "Rohan Verma",
-        username: "rohan_bit",
-        image: null,
-        totalPoints: 256,
-        dsaPoints: 130,
-        corePoints: 96,
-        streakBonusPoints: 30,
-        currentStreak: 2,
-        longestStreak: 2,
-        isSeededBot: true,
-        isCurrentUser: false,
-      },
-      {
-        rank: 4,
-        id: "preview-4",
-        name: "Elena Vance",
-        username: "elena_rs",
-        image: null,
-        totalPoints: 209,
-        dsaPoints: 90,
-        corePoints: 104,
-        streakBonusPoints: 15,
-        currentStreak: 1,
-        longestStreak: 1,
-        isSeededBot: true,
-        isCurrentUser: false,
-      },
-    ],
+    entries: res.entries,
+    usingTestFallback: res.meta.source === "PREVIEW",
   };
 }

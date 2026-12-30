@@ -121,8 +121,8 @@ export function DashboardOverview({
             <span className="text-lg font-semibold text-zinc-500">pts</span>
           </p>
           <p className="mt-1 text-xs text-zinc-400">
-            DSA ({stats.dsaPoints}) + Core ({stats.corePoints}) + Streak (
-            {stats.streakBonusPoints})
+            DSA ({stats.dsaPoints}) + AI ({stats.corePoints + stats.aiRankBonus}) +
+            Streak ({stats.streakBonusPoints})
           </p>
         </div>
 
@@ -138,7 +138,7 @@ export function DashboardOverview({
             <span className="text-lg font-semibold text-zinc-500">days</span>
           </p>
           <p className="mt-1 text-xs text-zinc-400">
-            Best streak: {stats.longestStreak}d · +15 pts per active day
+            Best: {stats.longestStreak}d · Bonus: streak × 5 pts (0 if missed)
           </p>
         </div>
 
