@@ -1,24 +1,27 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
-import { Flame } from "lucide-react";
+import { ArrowRight, Flame, ShieldCheck, Users } from "lucide-react";
+import {
+  DUEL_LANGUAGES,
+  LiveDuelPreview,
+  type DuelLanguage,
+} from "@/components/hero/live-duel-preview";
 
 const INITIAL_SECONDS = 4 * 3600 + 19 * 60 + 52;
-const CODE_GLYPHS = ["{ }", "=>", "!==", "0xFF", "&&", "fn()", "::"];
-const MAX_PARTICLES = 44;
+const MAX_PARTICLES = 28;
 
 type Particle = {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  size: number;
+  radius: number;
   alpha: number;
   life: number;
   maxLife: number;
-  isGlyph: boolean;
-  glyph: string;
   color: string;
 };
 
@@ -27,16 +30,17 @@ function formatCountdown(totalSeconds: number) {
   const m = Math.floor((totalSeconds % 3600) / 60);
   const s = totalSeconds % 60;
   const pad = (n: number) => String(n).padStart(2, "0");
-  return `${pad(h)}:${pad(m)}:${pad(s)} REMAINING`;
+  return `${pad(h)}:${pad(m)}:${pad(s)}`;
 }
 
 export function HeroArena() {
   // TODO: Replace INITIAL_SECONDS with the real Daily Quest deadline from Prisma/API
   const [remainingSeconds, setRemainingSeconds] = useState(INITIAL_SECONDS);
+  const [language, setLanguage] = useState<DuelLanguage>("ts");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
+  const artRef = useRef<HTMLDivElement | null>(null);
 
-  // 1. Live Daily Quest Countdown Timer (tabular-nums)
+  // 1. Live Daily Duel Countdown Timer (tabular-nums)
   useEffect(() => {
     const id = window.setInterval(() => {
       setRemainingSeconds((prev) => (prev > 0 ? prev - 1 : 0));
@@ -44,7 +48,7 @@ export function HeroArena() {
     return () => window.clearInterval(id);
   }, []);
 
-  // 2. Ember sparks, syntax projectiles & subtle pointer parallax
+  // 2. Subtle ambient embers + damped pointer parallax on key art
   useEffect(() => {
     const prefersReduced =
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -56,8 +60,10 @@ export function HeroArena() {
 
     let width = 0;
     let height = 0;
-    let pointerX = 0.68;
-    let pointerY = 0.48;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
     let rafId = 0;
 
     function resize() {
@@ -67,36 +73,23 @@ export function HeroArena() {
     }
 
     function spawnParticle(initial: boolean): Particle {
-      const isGlyph = Math.random() < 0.22;
-      const originX = width * (0.54 + Math.random() * 0.34);
-      const originY = initial
-        ? Math.random() * height
-        : height * (0.35 + Math.random() * 0.55);
-
       return {
-        x: originX,
-        y: originY,
-        vx: (Math.random() - 0.5) * 1.4 - 0.3,
-        vy: -(0.7 + Math.random() * 1.9),
-        size: isGlyph ? 11 : 1.5 + Math.random() * 2.5,
-        alpha: 0.45 + Math.random() * 0.55,
+        x: width * (0.48 + Math.random() * 0.48),
+        y: initial ? Math.random() * height : height * (0.55 + Math.random() * 0.42),
+        vx: (Math.random() - 0.5) * 0.35 - 0.12,
+        vy: -(0.35 + Math.random() * 0.85),
+        radius: 0.9 + Math.random() * 1.6,
+        alpha: 0.25 + Math.random() * 0.45,
         life: 0,
-        maxLife: 90 + Math.random() * 120,
-        isGlyph,
-        glyph: CODE_GLYPHS[Math.floor(Math.random() * CODE_GLYPHS.length)],
-        color: Math.random() < 0.3 ? "#C2FA63" : "#FF5A1F",
+        maxLife: 130 + Math.random() * 160,
+        color: Math.random() < 0.78 ? "#FF6B35" : "#FCD34D",
       };
     }
 
     function handleMouseMove(e: MouseEvent) {
-      pointerX = e.clientX / Math.max(1, width);
-      pointerY = e.clientY / Math.max(1, height);
-      const stageEl = stageRef.current;
-      if (stageEl && width >= 1024) {
-        const tx = (pointerX - 0.5) * -14;
-        const ty = (pointerY - 0.5) * -8;
-        stageEl.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
-      }
+      if (width < 1024) return;
+      targetX = (e.clientX / Math.max(1, width) - 0.5) * -18;
+      targetY = (e.clientY / Math.max(1, height) - 0.5) * -10;
     }
 
     resize();
@@ -105,32 +98,38 @@ export function HeroArena() {
     );
 
     window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     function tick() {
       if (!ctx) return;
+
+      // Damped parallax lerp for buttery 60fps response
+      currentX += (targetX - currentX) * 0.05;
+      currentY += (targetY - currentY) * 0.05;
+      if (artRef.current) {
+        artRef.current.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.x += p.vx + (pointerX - 0.65) * 0.6;
+        p.x += p.vx + Math.sin(p.life * 0.03) * 0.15;
         p.y += p.vy;
         p.life++;
 
-        const fade = 1 - p.life / p.maxLife;
-        if (fade <= 0 || p.y < -20) {
+        const progress = p.life / p.maxLife;
+        const fade = progress < 0.15 ? progress / 0.15 : 1 - (progress - 0.15) / 0.85;
+        if (fade <= 0 || p.y < -12) {
           particles[i] = spawnParticle(false);
           continue;
         }
 
         ctx.globalAlpha = p.alpha * fade;
         ctx.fillStyle = p.color;
-        if (p.isGlyph) {
-          ctx.font = `600 ${p.size}px "Source Code Pro", monospace`;
-          ctx.fillText(p.glyph, p.x, p.y);
-        } else {
-          ctx.fillRect(p.x, p.y, p.size, p.size * 2.2);
-        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       ctx.globalAlpha = 1;
@@ -151,127 +150,172 @@ export function HeroArena() {
       id="arena"
       className="relative -mt-16 flex min-h-svh flex-col justify-between overflow-hidden bg-surface pt-16"
     >
-      {/* Atmospheric Perimeter Crimson Edge Glow & Grain */}
+      {/* Background: Subtle architectural hairline grid & soft ember warmth */}
       <div
-        className="crimson-edge-glow pointer-events-none absolute inset-0 z-0"
+        className="hero-grid pointer-events-none absolute inset-0 z-0"
         aria-hidden="true"
       />
       <div
-        className="arena-grain pointer-events-none absolute inset-0 z-10"
+        className="hero-ambient-glow pointer-events-none absolute inset-0 z-0"
         aria-hidden="true"
       />
 
-      {/* Full-Bleed Animated Battleground Visual Layer */}
+      {/* Seamlessly masked ambient artwork (zero diagonal clip-path or harsh edge wedges) */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-end"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         aria-hidden="true"
       >
         <div
-          ref={stageRef}
-          className="relative flex h-full w-full items-center justify-end transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:w-11/12"
+          ref={artRef}
+          className="hero-art-mask absolute inset-y-0 right-0 w-full opacity-55 will-change-transform lg:w-[76%] lg:opacity-65"
         >
-          <div className="relative h-full w-full">
-            <div className="arena-slice relative h-full w-full overflow-hidden">
-              <Image
-                src="/images/hero-arena.png"
-                alt="Two futuristic cyber-samurai developers clashing with glowing molten-orange and volt-lime syntax blades in a dark obsidian arena"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 92vw"
-                className="blade-pulse object-cover object-center"
-              />
-              {/* Scrim so left-anchored display typography stays crisp */}
-              <div className="hero-scrim absolute inset-0" />
-            </div>
-
-            {/* Corner-Bracket Reticles (Top-Right & Bottom-Right of stage) */}
-            <span className="hidden md:block absolute top-24 right-8 size-6 border-t border-r border-primary/70" />
-            <span className="hidden md:block absolute bottom-20 right-8 size-6 border-b border-r border-volt/70" />
-          </div>
+          <Image
+            src="/images/hero-arena.png"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 76vw"
+            className="animate-ambient-drift object-cover object-[70%_center] saturate-[0.88] contrast-[1.06]"
+          />
         </div>
-
-        {/* Live Ember Sparks & Syntax Projectiles Canvas */}
+        <div className="hero-scrim absolute inset-0" />
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 z-20 h-full w-full"
+          className="absolute inset-0 h-full w-full"
         />
       </div>
 
-      {/* Main Hero Arena: Open Center/Right Stage + Corner-Anchored Battle Cry */}
-      <div className="relative z-30 flex flex-1 items-end lg:items-center">
-        <div className="mx-auto w-full max-w-[1440px] px-6 py-16 lg:px-10">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            {/* Left-Anchored Battle Typography */}
-            <div className="relative lg:col-span-6">
-              {/* Corner-Bracket Reticle framing the headline block */}
-              <span
-                className="hidden sm:block absolute -top-4 -left-4 size-4 border-t border-l border-volt"
-                aria-hidden="true"
-              />
+      {/* Main Content Stage */}
+      <div className="relative z-20 flex flex-1 items-center">
+        <div className="mx-auto w-full max-w-[1360px] px-6 py-14 lg:px-10 lg:py-20">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            {/* Left Column: Sharp Copy, Primary CTAs, Interactive Stack Selector */}
+            <div className="flex flex-col items-start lg:col-span-6">
+              {/* Restrained Live Status Pill */}
+              <div
+                className="animate-hero-rise mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/[0.09] bg-white/[0.03] px-3.5 py-1.5 backdrop-blur-md"
+                style={{ animationDelay: "40ms" }}
+              >
+                <span className="relative flex size-2" aria-hidden="true">
+                  <span className="animate-live-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+                </span>
+                <span className="font-sans text-xs font-medium text-zinc-200">
+                  Daily Duel #142
+                </span>
+                <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+                <span className="font-mono text-xs font-medium text-primary tabular-nums">
+                  {formatCountdown(remainingSeconds)}
+                </span>
+              </div>
 
-              <div className="flex flex-col items-start gap-4">
-                {/* Inverted Micro-Label with Live Daily Quest Countdown */}
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  <span
-                    role="status"
-                    className="inline-flex items-center gap-1 rounded-none bg-volt px-2 py-1 font-mono text-xs font-semibold uppercase tracking-[1.5px] text-on-volt"
-                  >
-                    <Flame className="size-3.5" aria-hidden="true" />
-                    <span>{"DAILY QUEST // LIVE"}</span>
-                  </span>
-                  <span className="font-mono text-[13px] font-medium uppercase tracking-[0.5px] text-primary tabular-nums">
-                    {formatCountdown(remainingSeconds)}
-                  </span>
-                </div>
+              {/* Monumental Display Headline */}
+              <h1
+                className="animate-hero-rise font-display text-[56px] font-extrabold uppercase leading-[0.92] tracking-[-0.02em] text-white text-balance sm:text-[72px] lg:text-[84px]"
+                style={{ animationDelay: "120ms" }}
+              >
+                Your rivals already shipped{" "}
+                <span className="bg-gradient-to-r from-[#ff6a33] via-[#ff5a1f] to-[#ff9b54] bg-clip-text text-transparent">
+                  today.
+                </span>
+              </h1>
 
-                {/* Monumental Display Headline */}
-                <h1 className="font-display text-[44px] font-extrabold uppercase leading-[0.95] tracking-[-0.5px] text-on-surface text-balance sm:text-[64px] md:text-[84px] md:leading-[80px] md:tracking-[-1.5px]">
-                  Your Rivals Already Shipped{" "}
-                  <span className="text-volt">Today.</span>
-                </h1>
+              {/* Crisp, Readable Inter Body Copy */}
+              <p
+                className="animate-hero-rise mt-5 max-w-[46ch] font-sans text-[16px] leading-[1.65] text-zinc-400 text-pretty sm:text-[17.5px]"
+                style={{ animationDelay: "200ms" }}
+              >
+                Step into timed head-to-head coding duels, pass every test case
+                faster than live opponents, and keep your daily streak alive
+                before the clock hits zero.
+              </p>
 
-                {/* Concise Peer-Challenge Motivation Copy */}
-                <p className="max-w-prose font-sans text-lg font-medium leading-7 tracking-[0.25px] text-on-surface-muted text-pretty sm:text-[20px]">
-                  Code is your weapon. Step into the daily duel, outbuild live
-                  competitors in real time, and keep your streak burning before
-                  the clock hits zero.
-                </p>
+              {/* Primary & Secondary CTAs */}
+              <div
+                className="animate-hero-rise mt-8 flex flex-wrap items-center gap-3.5"
+                style={{ animationDelay: "280ms" }}
+              >
+                <Link
+                  href="/signup"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 font-sans text-sm font-semibold text-white shadow-[0_1px_0_0_rgba(255,255,255,0.22)_inset,0_12px_30px_-10px_rgba(255,90,31,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff6c36] active:translate-y-0 active:scale-[0.98]"
+                >
+                  <span>Enter Daily Duel</span>
+                  <ArrowRight
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+
+                <Link
+                  href="/login"
+                  className="inline-flex h-12 items-center justify-center rounded-md border border-white/[0.12] bg-white/[0.03] px-6 font-sans text-sm font-medium text-zinc-200 backdrop-blur-sm transition-all duration-200 hover:border-white/25 hover:bg-white/[0.07] hover:text-white active:scale-[0.98]"
+                >
+                  Sign In to Arena
+                </Link>
+              </div>
+
+              {/* Interactive Language Switcher tied to the live preview */}
+              <div
+                className="animate-hero-rise mt-9 flex flex-wrap items-center gap-2"
+                style={{ animationDelay: "360ms" }}
+              >
+                <span className="mr-1 font-sans text-xs font-medium text-zinc-500">
+                  Preview in:
+                </span>
+                {DUEL_LANGUAGES.map((lang) => {
+                  const active = lang.id === language;
+                  return (
+                    <button
+                      key={lang.id}
+                      type="button"
+                      onClick={() => setLanguage(lang.id)}
+                      className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-all duration-150 ${
+                        active
+                          ? "border-primary/50 bg-primary/15 text-[#ff8b5e]"
+                          : "border-white/[0.07] bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-zinc-200"
+                      }`}
+                    >
+                      {lang.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Open Center/Right Stage reserved purely for the animated cyber-samurai duel */}
-            <div className="hidden lg:block lg:col-span-6" aria-hidden="true" />
+            {/* Right Column: Interactive Animated Live Duel Terminal */}
+            <div
+              className="animate-hero-card lg:col-span-6"
+              style={{ animationDelay: "220ms" }}
+            >
+              <LiveDuelPreview
+                language={language}
+                onLanguageChange={setLanguage}
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Perimeter Telemetry Strip */}
-      <footer className="relative z-30 w-full border-t border-outline-variant/60 bg-surface/80 backdrop-blur-[2px]">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-6 py-4 lg:px-10">
-          <div className="flex flex-wrap items-center gap-6 md:gap-8">
-            <div className="flex items-center gap-2">
-              <span
-                role="status"
-                aria-label="Live duels active"
-                className="inline-block size-2 rounded-full bg-success"
-              />
-              <span className="font-mono text-[13px] font-medium uppercase tracking-[0.5px] text-on-surface tabular-nums">
-                1,428 LIVE DUELS
-              </span>
-            </div>
-
-            <span className="font-mono text-[13px] font-medium uppercase tracking-[0.5px] text-on-surface-muted tabular-nums">
-              DAILY TASK BONUS:{" "}
-              <span className="text-primary">+250 XP</span>
+      {/* Grounded Minimal Bottom Info Bar */}
+      <footer className="relative z-20 w-full border-t border-white/[0.06] bg-surface/75 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-6 py-4 lg:px-10">
+          <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
+            <span className="inline-flex items-center gap-2 font-sans font-medium">
+              <Users className="size-3.5 text-emerald-400" aria-hidden="true" />
+              <span className="text-zinc-200 tabular-nums">1,428</span> live duels now
             </span>
-
-            <span className="hidden font-mono text-[13px] font-medium uppercase tracking-[0.5px] text-on-surface-muted sm:inline">
-              {"WEAPONS: TS // RUST // PYTHON // GO"}
+            <span className="inline-flex items-center gap-2 font-sans font-medium">
+              <Flame className="size-3.5 text-primary" aria-hidden="true" />
+              <span className="text-zinc-200 tabular-nums">+250 XP</span> daily bonus
+            </span>
+            <span className="hidden items-center gap-2 font-sans font-medium sm:inline-flex">
+              <ShieldCheck className="size-3.5 text-zinc-500" aria-hidden="true" />
+              Ranked Elo matchmaking
             </span>
           </div>
 
-          <span className="font-mono text-xs font-semibold uppercase tracking-[1.5px] text-on-surface-muted tabular-nums">
-            {"SEASON 04 // ARENA SECTOR 09"}
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-zinc-500 tabular-nums">
+            Season 04 · Live Rankings
           </span>
         </div>
       </footer>
